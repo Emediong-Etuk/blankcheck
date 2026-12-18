@@ -20,6 +20,7 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="h1">
+      <div class="hero-main">
       <h1 id="h1">Did that job really finish?</h1>
       <p class="lede">Nosana marks most jobs <q>success</q>. Paste one and see what its public record actually shows.</p>
       <form id="check-form" class="check" novalidate>
@@ -29,7 +30,7 @@
                  placeholder="e.g. 2bXZMEP7XAvPPm2B9p428cgENuiSLtYCj5opUjnsAViz" aria-describedby="job-help job-error" autofocus>
           <button type="submit" class="primary" id="check-btn">Check</button>
         </div>
-        <p id="job-help" class="help">No wallet, no sign-up. Everything is checked in your browser.</p>
+        <p id="job-help" class="help">No wallet, no sign-up. Your browser does the checking; Solana data comes through our relay. <a href="#where">What runs where</a></p>
         <p id="job-error" class="error" role="alert" hidden></p>
       </form>
       <div class="examples" id="examples">
@@ -38,6 +39,11 @@
         <button type="button" class="chip" data-job="4nfxSNr6NzMs8zHT6NpH5VGm8SednvF1CUPmkPh2CXZC"><span class="dot notshown" aria-hidden="true"></span>A blank result</button>
         <button type="button" class="chip" data-job="5WFH9wnKuBV7LrwX3b52xPop8zYDQSTczpcGAL9mic6W"><span class="dot notshown" aria-hidden="true"></span>A lost result</button>
       </div>
+      </div>
+      <aside class="hero-demo" aria-labelledby="demo-cap">
+        <div id="demo-receipt" class="receipt" aria-hidden="true"></div>
+        <p id="demo-cap" class="fine demo-cap">A real job, recorded on 18 Dec 2026. Nosana says <q>success</q>; the public record shows nothing that ran. <a href="/?job=4nfxSNr6NzMs8zHT6NpH5VGm8SednvF1CUPmkPh2CXZC">Check it live</a></p>
+      </aside>
     </section>
 
     <section id="result" class="result" aria-label="Result" hidden>
@@ -51,10 +57,16 @@
     <section class="explain" aria-labelledby="how">
       <h2 id="how">How it checks</h2>
       <ol class="steps">
-        <li><strong>Find the finish.</strong> It reads the job's finishing transaction on Solana, where the host records the result's <dfn>CID</dfn>: a fingerprint of the result file. Change one byte and the fingerprint changes.</li>
+        <li><strong>Find the finish.</strong> It reads the job's finishing transaction on Solana (through our relay, see below), where the host records the result's <dfn>CID</dfn>: a fingerprint of the result file. Change one byte and the fingerprint changes.</li>
         <li><strong>Fetch the result.</strong> It downloads that file from public IPFS gateways and hashes it in your browser, so a gateway can't swap it.</li>
         <li><strong>Read the exit codes.</strong> An <dfn>exit code</dfn> is the number a program returns when it stops. 0 means it ended without an error. A clean job shows a 0 for every step.</li>
       </ol>
+      <h2 id="where">What runs in your browser, and what our relay does</h2>
+      <ul class="where">
+        <li><strong>In your browser:</strong> reading Nosana's record, fetching the result file from public IPFS gateways, hashing its bytes against the CID, decoding the Solana transaction, and deciding the verdict. The code is the same as the command-line tool's.</li>
+        <li><strong>Through our relay:</strong> Solana data. Solana's free endpoint refuses browsers, and our RPC provider's key must stay secret, so <code>/api/rpc</code> on this site forwards exactly two read-only requests (a transaction, and a job's list of transactions) to our provider and passes the answers back unchanged. It can't send anything else, and BlankCheck stores nothing it forwards.</li>
+        <li><strong>What that means for trust:</strong> for the Solana transaction, you rely on our relay and our RPC provider, as with any website that reads Solana. Every transaction is linked so you can open it on Solana Explorer yourself. The result bytes don't rely on us: your browser hashes them against the CID. To avoid the relay entirely, use the command-line tool, which talks to Solana directly.</li>
+      </ul>
       <p class="fine">A blank result is not proof of anything wrong. Private jobs keep their output off the public record on purpose. BlankCheck only says what the record shows.</p>
     </section>
   </main>

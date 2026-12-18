@@ -2,6 +2,7 @@ import { checkJob, gate, InputError, isCutShort, parseJobInput, type CheckReport
 import { CHECK_OPTIONS, fmtUtc, h, reducedMotion, STAMP, tone } from './common.js';
 import { printReceipt, startPrinting } from './receipt.js';
 import { initTour } from './tour.js';
+import demo from './demo-blank.json';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const form = $<HTMLFormElement>('check-form');
@@ -79,7 +80,14 @@ function renderPanels(r: CheckReport) {
       p.bytesMatch === true ? ` · hashed in your browser${p.resultBytes ? `, ${p.resultBytes.toLocaleString('en-GB')} bytes` : ''}` : '');
   }
   row('Exit codes', v.exitCodes.length ? h('span', { class: 'id' }, v.exitCodes.map((c) => c ?? 'none').join(', ')) : 'none listed');
-  row('Stop reason', v.stopReason ? v.stopReason.text : 'none recorded');
+  const stop: (Node | string)[] = [];
+  if (v.stopReason) stop.push(v.stopReason.text);
+  if (p.ended) {
+    if (stop.length) stop.push(' ');
+    stop.push(p.ended.by === 'deployer' ? 'Stopped by the deployer' : 'Ended by an account other than the deployer', ' (',
+      h('a', { href: `https://explorer.solana.com/tx/${encodeURIComponent(p.ended.signature)}`, rel: 'noopener noreferrer', target: '_blank', class: 'id', 'data-ended': '' }, 'end transaction'), ')');
+  }
+  row('Stop reason', ...(stop.length ? stop : ['none recorded']));
   row('Checked', fmtUtc(r.checkedAt));
   kids.push(panel('proof-panel', h('h2', {}, 'The proof'), h('p', { class: 'fine' }, 'The CID is a fingerprint of the result file: change one byte and it changes. Every line links to its public source.'), dl));
 
@@ -166,3 +174,13 @@ document.getElementById('examples')!.addEventListener('click', (e) => {
 const initial = new URLSearchParams(location.search).get('job');
 if (initial) void check(initial, { scroll: false });
 initTour(check);
+
+// The first screen's demo: a real blank job, printed from its saved record when it comes into view.
+const demoEl = document.getElementById('demo-receipt');
+if (demoEl) {
+  const print = () => void printReceipt(demoEl, demo.report as unknown as CheckReport);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); print(); } }, { threshold: 0.25 });
+    io.observe(demoEl);
+  } else print();
+}

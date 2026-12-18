@@ -1,10 +1,17 @@
 # BlankCheck
 
+**Live site:** https://blankcheck.emedionggregory12.workers.dev  
+**Guided tour:** https://blankcheck.emedionggregory12.workers.dev/?tour=1
+
 On Nosana, a GPU job can say "success" and have nothing behind it. BlankCheck shows what a job's public record really proves.
 
-**Live:** https://blankcheck.emedionggregory12.workers.dev (add `?tour=1` for a guided tour)
-
 **Status:** being built. The checker, the command line and the website's Check and Network pages work today. Sealing, matching and the scanner come next. Not on npm yet.
+
+## What runs where
+
+- **In your browser** (on the website): reading Nosana's record, fetching the result file from public IPFS gateways, hashing its bytes against the CID, decoding the Solana transaction, and deciding the verdict. It is the same code as the command-line tool.
+- **Through our relay:** Solana data. Solana's free endpoint refuses browsers, and our RPC provider's key must stay secret, so the site's `/api/rpc` forwards exactly two read-only requests (`getTransaction` and `getSignaturesForAddress`) to our provider and passes the answers back unchanged. It can't send anything else, and BlankCheck stores nothing it forwards.
+- **What you trust:** for the Solana transaction, the relay and our RPC provider, as with any website that reads Solana. Every transaction is linked so you can open it on Solana Explorer. The result bytes don't rely on us: they are hashed against the CID. The **command-line tool talks to Solana directly**, with no relay.
 
 ## Check a job from source
 

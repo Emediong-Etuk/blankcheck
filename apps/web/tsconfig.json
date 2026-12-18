@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "types": ["vite/client", "node"], "lib": ["ES2022", "DOM", "DOM.Iterable"] },
+  "compilerOptions": { "types": ["vite/client", "node"], "lib": ["ES2022", "DOM", "DOM.Iterable"], "resolveJsonModule": true },
   "include": ["src", "server", "functions", "worker", "test", "e2e", "vite.config.ts", "playwright.config.ts"]
 }
