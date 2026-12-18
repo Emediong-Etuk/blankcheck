@@ -1,0 +1,18 @@
+Fetched 49 markets at 2026-12-18T12:17:34.768Z; 48 have a price.
+Assumed: 10 min per run, 4 runs per day, price includes the network fee.
+
+nvidia-3060-community      $0.0360/h  ->  $0.0240/day, $0.72/30 days, $70 lasts 2916 days
+nvidia-3060                $0.0480/h  ->  $0.0320/day, $0.96/30 days, $70 lasts 2187 days
+nvidia-4060-community      $0.0480/h  ->  $0.0320/day, $0.96/30 days, $70 lasts 2187 days
+nvidia-3070-community      $0.0600/h  ->  $0.0400/day, $1.20/30 days, $70 lasts 1750 days
+nvidia-4060                $0.0640/h  ->  $0.0427/day, $1.28/30 days, $70 lasts 1640 days
+
+--- worst case: hourly runs of 15 min ---
+Fetched 49 markets at 2026-12-18T12:17:35.922Z; 48 have a price.
+Assumed: 15 min per run, 24 runs per day, price includes the network fee.
+
+nvidia-3060-community      $0.0360/h  ->  $0.2160/day, $6.48/30 days, $70 lasts 324 days
+nvidia-3060                $0.0480/h  ->  $0.2880/day, $8.64/30 days, $70 lasts 243 days
+nvidia-4060-community      $0.0480/h  ->  $0.2880/day, $8.64/30 days, $70 lasts 243 days
+nvidia-3070-community      $0.0600/h  ->  $0.3600/day, $10.80/30 days, $70 lasts 194 days
+nvidia-4060                $0.0640/h  ->  $0.3840/day, $11.52/30 days, $70 lasts 182 days
