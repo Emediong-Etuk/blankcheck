@@ -1,0 +1,14 @@
+{
+ "scan": "evidence/scans/scan-2026-12-18T12-05-34-240Z.json",
+ "lostInScan": 1069,
+ "refetched": 1069,
+ "fetchErrors": 0,
+ "sameCidAsScan": 1069,
+ "matchOldRule": 1069,
+ "matchNewRule": 1069,
+ "oldButNotNew": [],
+ "errorKinds": {
+  "Failed to publish the job result": 1069,
+  "Failed to post results to https": 1
+ }
+}

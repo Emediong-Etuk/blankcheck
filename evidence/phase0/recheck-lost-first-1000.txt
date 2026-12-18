@@ -1,0 +1,13 @@
+{
+ "scan": "scan-2026-12-17T22-28-01-009Z.json",
+ "lostInScan": 112,
+ "refetched": 112,
+ "fetchErrors": 0,
+ "sameCidAsScan": 112,
+ "matchOldRule": 112,
+ "matchNewRule": 112,
+ "oldButNotNew": [],
+ "errorKinds": {
+  "Failed to publish the job result": 112
+ }
+}

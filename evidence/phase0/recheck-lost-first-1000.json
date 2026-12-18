@@ -1,0 +1,1250 @@
+{
+ "takenAt": "2026-12-18T12:43:54.670Z",
+ "summary": {
+  "scan": "scan-2026-12-17T22-28-01-009Z.json",
+  "lostInScan": 112,
+  "refetched": 112,
+  "fetchErrors": 0,
+  "sameCidAsScan": 112,
+  "matchOldRule": 112,
+  "matchNewRule": 112,
+  "oldButNotNew": [],
+  "errorKinds": {
+   "Failed to publish the job result": 112
+  }
+ },
+ "jobs": [
+  {
+   "address": "2XPQjaahEzmY82np8qhvgty62wL2s6nqfEDRzAVoomvR",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "JAoYxjrAMExY6LBRcuRbBpZ7tiPL6oEdUefdcy35Y9oM",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "AvXaS7oF2PHbGNCJb3Ww4M13iWXXQ3Pex1a8UaVqexCq",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "2wRaoTazZqvMYUjmiYmg2yoPhgDX8zAUepX5qSkpaehT",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "4nCfbSqddbGUpxroZMxeYqU3L1uTo7yTMUK1FQw9v46m",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "9mWq8nvBDfQtwzCWKs1C1DiG7XxqMgNbXnbf7atM7W2s",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "8w4JrPG2dWPGxWMo4PpP8w7uz3k5PWNigdZy7bhJWPHX",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "E2BDdjyNjUmyX1PacJ6M7iRGEYah2dbJfRDrMPqu31dK",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "4ML8Bc1d3qpVRMKwUHqU7N6BWZDaxyivMTSrUhhAQ2rC",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "65tyWmC1c7SfgZMESuttWQvQ3z15pK3ZyHSLizp3AJN4",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "ESTy2MFbvdKCzoaiWw68opFhyc2Q65eZ9oRVq49mgR1p",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "GDb3H6VNcNcJwNWz1X5QAM8FBnE9ZQjRyWA1GkzgrN6V",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "BgbXntGJvBvPbsR5jjciqejnLqXJsKS9VmnyDz8rRZoR",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "7ur3Ju9BDAKU5nXYUPf1MvqoidWC9LpeNaWNbTUneysA",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "2eBcK1xGSjLBEvmfr13rs7f1cAi63s65ihtLTGgtgnJ6",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "9j9wpo8Y2G75C1Kx8Lu4DYodNarctGaaWTT2L1XHTcjZ",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "H55hVGFCRuiF4jLaNy213CBG68xoDcF2tgUdZEVnrvNK",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "EHUsttKJiPBWHUo5PENDX9pb9aWdLHN7SLkxjBDkgg4L",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "GHv5JEaMMgvFbXQDSA4ZVP4H2eK757jybK6VN1ezSU4v",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "5Y6t98Ua23A3sZZKGAFJBJGVr2bHcpCtFfwxdt8CJNFr",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "4euMFGVYL91vH75BafRDoUBgSHSdiXBJVaGfn5s4qxU4",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "3zKLZAFdpY57v8jm7JW18NUi2yUYgLrKHL8HexzR4y3L",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "8uYAGmUHRK87zQSgwjQPB5LMi4TuH4Mtjin4RdruWQtG",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "5uPzAp617QE4yoeZp4jxcvmPg5mz51DMr56pRqxbqEF6",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "6F74KxYzfrkszu1YpJ2qDDXFoYNQancmJNzRvMybuNny",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "AJhe7cYi4cVyb1GsmMRMytnQcTVt47ppLg6XKth8nwiq",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "CU4jechdaHBdrimX9h45ZcnDt9edj99rJAdonUeBP6MR",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "48djNsmm7q4co9g6ST5zYDrdaD3fhRLRQRCgCVHpUDtz",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "FXc9KWutJQh1VprLrLg2x3Q6FWgmWyZQgbrcLTbAD8na",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "DBvmKR1T6ADQAf3WWJyWwmgb15kR5TbS4Nm26wtfXjXE",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "FvEgB8BMF5hC2xw1FyK7LchUvNAVnYJmPwf5WgaEs3uH",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "EHnReazUNhiFzmcMow9GhMpFkXdNn3PnsTkeNxBp4umk",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "7iQHRGYaKytXXBETKap28EhFEH43oh5CfwxZYQ53aE7g",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "3p8wJQYLESt2yM3CmDTHceywJyxS7JwnL7Pk58JLD7C1",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "CLm5kQmLYurJYGP4CcntiDLQ3qqfzfofXciYLq1nY9H",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "C8HH6bDjqJjphdV88MFhZdx9HP6Z7qstHK2SMDaFJckv",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "5WFH9wnKuBV7LrwX3b52xPop8zYDQSTczpcGAL9mic6W",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "2zSY67aEismD4cZuJrBE3D3Lrub9b5dSRZEruRcGbvKt",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "EuGZ5p7PpCJpBVLS4PUrNZnW6ErKvWuCCWERu6Q6fg4B",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "FchDzbHwLFKsTpkDubST4Z1okm3NENcqTgJ1sXBx3NTC",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "7nYzKr9Tc52kD2NF5e6RTU1nadQWkWM8sF77geRUDefH",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "HwC5yjb33TdBsq4B69fNwsEiE4SEGF5xwD7VZHbtVXgd",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "FJsUDKK8cuiFDaBFLGHeiArp9EDLCg6U7pUQoiJU9tJ6",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "35onp16SiaMkxqrTmZyHFk9AUQhtr5bh1qVFRHG6zZ6o",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "GxDRsDiBc1AUed5KuUwB2zkm3C7homgUFA8MQBKSiqac",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "4YA5uSVwn6W2tzYVi9qsxquKA6o1P9RnrwaAxtCj6rAZ",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "DC9LhsxExzbEuAegdNeBAaamjjLPANaZTszqEf5em7Rr",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "7RQG8NA4F15FsErK2hzoYK4QawXUqJUSXgRnqT67qsAN",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "3dJXKKHMUNRfEL5S67Yfg5vJ3QosQ9uodLP9UekmnmHG",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "6eQYeCB5FAm2LvQ5jbYMjBD81whFn111Ti6JFcYcxNAe",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "GbrYWQQSCefXYe8aRWrxvoDrGSH8rkPEyMJzS14GoqHT",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "9pvFBEtXgdrSd8M8Kxtfm972geXWeCE6vmkvui5ZSJMc",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "B3j9yxVNEyfGUThoyWsqqCMGdyAFXUke4vm9WFd1mMyP",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "B5ZZdYbTocjVRJuJ5A9NG43vyRnBNG9uUnsinY7XeVdW",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "BVXLroAxTLFVbsb1mEozXf1XdrXAhbYyNom3MejYWHti",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "8JxRktyjFXdi99neCszWsK6fucGJkwuQLpvuiAYH2GDL",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "CBjF8ua2te7UPRc87hgJu3vFsDhzoMvHyEKRZESnwGyn",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "EVE2UHTnpKEj1G4zid6rJtiufAcahicfitavdq4RMPRH",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "ED7KA1Jcruv5ZpBS6TazcuhF7e5t7mxpsSFi52y4Jtbc",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "9jvcZkehqumFVNYBBF8qPY5zLKLHM8GQ7y8DuVva3yH8",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "EYLEkmMJy5vNwvPBnGReQiwxhRThJU9cZRxBoSMmKnzX",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "8JCXhfBfKcafBm3XUu29d33wx7qz8NXyj4aWdkrurWZY",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "G8bPPocKRMEuEuqduyRW8YHPN3CuD3EvSkMyhneF52gK",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "GRaSxqNDE5Ns619YnfjnLWexf3muce4nDjzWDnVxRFDp",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "Adc3a1c3FabYzp33ccj3EDSWZsBqMSkwDfK1K8xB2ChT",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "7dcLwDNbQD5ih3yvALRTmByxGPeuzocib6xM4dvr9ZWe",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "BLLcoVikGxRYKuwMRSNTjdWN4F5beyxuZDAKEzd9jA22",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "6BiPdD2JVnbd1iKMgQ2dLjs6dYCAbcEQaDKh1xo9RVj",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "F7424ZDJhE8oCtg1K6N7TCijfDDpCqvZ46xa5wNERt2Z",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "xwtDgUdnJwNBzhJbvuWSsj8o6Wno9ZrcuvrakouHsnq",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "77apw56sCGiipRKyF8yBuQhfLtV8xGGFE3gkV3HApm5W",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "3vJHesWkD66ZJgnsfDBn2svhrscdQQfaSUaSsSTXQf3v",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "ky6UqaUU52iufjftQ52CvUFGxXrsRpKz1q6KTdoLYqX",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "BzjGEQ5aSWQYsQgyTDvrAfYUyxoBu7jwEw1heiaQYBPT",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "2qVhYTcB9BV1uyBKvEMCoWpQmyd62nMextkuCvE7DqdN",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "79smfvoV4TzPqMmZodcfpxbtHF7HZdeogBBD4Z351x1m",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "96fJe4c8s3Cib6W8ZeVTRXkpUdH4Dwh82sQCEDcDbMA6",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "9i4WeGnYCM5mV17KM9WD7AHFusumu8t9cgXaGiLSW5AY",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "CUbthQFzrwCUaqCbtrmvzcSzYnKpFDhK5o5agexzegz3",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "79xNiKh6QK1ecDjNb4Ujy181tuuYY7pQMAz1qbEd89qK",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "C36X6pjc8PCa28Yr1aAKwGmsjcFQebXAqqLA7CYqWnR3",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "BEuYQ3236KS1S5tnUcowVMFirprRi5CU1UZoJGS3v4Lg",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "GD6pwj5qaWGJFexXQV6i9mPZs9Ac6xeUtDVYD82LbRWx",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "84u2P3Cei94j3JfB5xzNdoVvMGCDA2wA9nYjLCQKjbu8",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "5GjxN8vQGpUDeWq7k3V9sVTq6FMsHQTt6TEui7H3Uk98",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "HP3494vdpW5s4FRD9dv5E64DyqS669fhP63k7j3iUSjF",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "5iVvz4z7FBb6BYtLJrhdfRR3hCutGhcbRd8yGCXQBUfD",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "7ePC7xhFDEpU2ZGncypaWaVAk6LRpd9KZdnPi6yUDmcK",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "FPRTo5AipRgAXYPrapszifFX1tpcsP77yp7pD4vjauoU",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "7Gy51E6eRdSDV1Wnx1uCXMNpA1BDoKA72BF6uAcuaVru",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "EJnygm7QQty4X4xzaavupzLyc2ttHxEnBS6ZhqwEQ4M",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "FjRtfLxtE6Tt81kvmxcT2QQNeehD7rFeEqPdQurSQif6",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "Dmnh8gfFGaz8eoyWg8EGjGihbd4aQ8Yw1RqaxURauG7G",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "BiL6t4QaPd9RrLCzju2ptvvTZUJPMAQASAKpb58ecaVe",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "CEMpLtZ8g3dkLQqbCDcsoJ3gh3VZ6JL9HuWnMUJoA9pQ",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "eQH47KYWyZ1Cz7FE9LJqqxYrLe5qHe9YfeJkdvm8tpZ",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "BSLLYFoh6pDEQSWQq8KTu3pDLDdjrmy5m8aha8n8BBh1",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "8pTnTd1uBqYU3hSzuweRBZU6D3M68gFUmvya5u7bVNwQ",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "HQaFb8daZpBZjLihK2vQdidNi2KhgBDS8jwNVDzdExhB",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "91Jd72hU2UAeAm7Wukju79vSQUdJBK9tbpAQD8unPDf2",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "FGjK5MpVnzYY2huM6RYNyNVx68C9oDqtaWnqAKsaKVbS",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "FcRyNSzFdojHRh5LoqEuwbgViekMsQKeptJVM9Vf5buu",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "3VcdFmpww3rerH8odANFZ86PYqYqy69da3duQjvuqgjF",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "EWdYctWaP4yb5bzWxZVTX14w9q9X9P1u1upisR3GZKVL",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "ooYeAUcr1d4n3vuYah2Lqz1GnWsMtWzekk2xL5ZPe2v",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "CtB59BJj9MYfRJEby2nbxRxXEANv5mCkKt1qLqz1QL2V",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "2LedsBbirrWzeie6kqU43htRZwpiZ7rDxxvfyfWGvuTK",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "4t2JqR6mdoL7hK9HXBf7UF73mAgYqcbmQHarqQBfQ2Za",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "FGN3TgdhzVnX6mSw6nQu1quyZkPo8GxPAWDjNQXZ6HnE",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "G2L83szeSJatFaxgbatGqtQprBBAoJRVHnYfhbtTpXJq",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "GbJsZ4TZiYoT7tfyR9M12ds9J4KBn35GTzjEiPS1oeyQ",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  },
+  {
+   "address": "BWM4kijaFjt1Xyf2xu4FiWnTA3xkhJE1GQNLQPz7pVgh",
+   "stillSuccess": true,
+   "noOps": true,
+   "sameCid": true,
+   "oldRule": true,
+   "newRule": true,
+   "errors": [
+    "Failed to publish the job result: fetch failed"
+   ]
+  }
+ ]
+}
