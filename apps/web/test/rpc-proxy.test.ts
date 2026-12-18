@@ -59,6 +59,12 @@ describe('RPC proxy', () => {
     const r2 = await handleRpc(post({ method: 'getTransaction', params: [SIG] }), UP, s2.f);
     expect(await r2.text()).not.toContain('SECRET');
   });
+  it('refuses to follow a redirect from upstream', async () => {
+    const s = spy(() => new Response('', { status: 302, headers: { location: 'http://169.254.169.254/' } }));
+    const r = await handleRpc(post({ method: 'getTransaction', params: [SIG] }), UP, s.f);
+    expect(r.status).toBe(502);
+    expect(s.calls).toHaveLength(1);
+  });
   it('passes on 429 so the checker can back off', async () => {
     const s = spy(() => new Response('', { status: 429 }));
     expect((await handleRpc(post({ method: 'getTransaction', params: [SIG] }), UP, s.f)).status).toBe(429);

@@ -60,8 +60,10 @@ export async function handleRpc(req: Request, upstream: string, fetchImpl: typeo
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(c.call),
       signal: ctl.signal,
-      redirect: 'error',
+      // Cloudflare's runtime has no redirect: 'error'; take redirects manually and refuse them.
+      redirect: 'manual',
     });
+    if (up.status >= 300 && up.status < 400) return reject(502, 'Solana RPC tried to redirect; refused.');
     if (!up.ok) return reject(up.status === 429 ? 429 : 502, `Solana RPC answered ${up.status}.`);
     const reader = up.body?.getReader();
     if (!reader) return reject(502, 'Empty reply.');
