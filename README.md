@@ -2,7 +2,9 @@
 
 On Nosana, a GPU job can say "success" and have nothing behind it. BlankCheck shows what a job's public record really proves.
 
-**Status:** being built. The checker and the command line work today, from source. The website, sealing and the scanner come next. Not on npm yet.
+**Live:** https://blankcheck.emedionggregory12.workers.dev (add `?tour=1` for a guided tour)
+
+**Status:** being built. The checker, the command line and the website's Check and Network pages work today. Sealing, matching and the scanner come next. Not on npm yet.
 
 ## Check a job from source
 

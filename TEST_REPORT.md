@@ -64,8 +64,8 @@ npm run e2e              # website in Chromium, Firefox and WebKit at 360, 768 a
 
 - **No real result larger than one block has been seen** (the largest is 160,752 bytes). The multi-block path is tested only on synthetic data built the way IPFS builds it.
 - Seal, Match, forgery tests, the scanner, the load test (10,000 jobs) and the privacy traffic test: these come with their phases.
-- Lighthouse has not been run yet; it needs the site on its real host.
-- The `/api/rpc` function has only been tested as code and through the dev server, not on the host yet.
+- **Lighthouse performance not measured.** On the live site (18 Dec, mobile), accessibility, best practices and SEO scored 100 on both pages ([`evidence/site/lighthouse-2026-12-18.txt`](evidence/site/lighthouse-2026-12-18.txt)). The performance trace failed on this Windows machine in three browsers (`NO_FCP`/`NO_NAVSTART`), so there is no performance score yet. Next: run it from Linux in CI, or through PageSpeed Insights.
+- **Live site, 18 Dec:** https://blankcheck.emedionggregory12.workers.dev serves both pages with the full security headers, refuses disallowed RPC methods, and shows no policy violations in a browser. Solana's public RPC refuses all requests from Cloudflare Workers (403 with the `CF-Worker` header), so until our own RPC key is set every live check is "From Nosana's index only" and can't pass. The clean example showed gate 2, as it should.
 - The live tests are run by hand; CI and scheduled runs are not set up yet.
 - The CLI has not been tested on a clean machine from the README, or through `npx`. It isn't on npm yet.
 - Branch coverage below 100% in `chain.ts`, `ipfs.ts` and `net.ts` (see above).

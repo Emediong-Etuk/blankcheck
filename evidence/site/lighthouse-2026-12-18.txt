@@ -1,0 +1,10 @@
+https://blankcheck.emedionggregory12.workers.dev/  Lighthouse 13.9.0 (Edg/159.0.0.0, mobile, 2026-12-18T16:55:32.249Z)
+  performance: not measured (NO_NAVSTART)
+  accessibility: 100
+  best-practices: 100
+  seo: 100
+https://blankcheck.emedionggregory12.workers.dev/network/  Lighthouse 13.9.0 (Edg/159.0.0.0, mobile, 2026-12-18T16:56:08.171Z)
+  performance: not measured (NO_NAVSTART)
+  accessibility: 100
+  best-practices: 100
+  seo: 100
