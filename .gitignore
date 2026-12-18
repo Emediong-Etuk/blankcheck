@@ -1,0 +1,16 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+wallet*.json
+arweave-key*.json
+*.reveal.json
+
+# Build and deps
+node_modules/
+dist/
+coverage/
+.turbo/
+*.log
