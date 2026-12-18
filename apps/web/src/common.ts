@@ -4,8 +4,12 @@ import '@fontsource/jetbrains-mono/800.css';
 import './style.css';
 import type { CheckOptions, VerdictCode } from '@blankcheck/core';
 
-/** Where the browser reads from. Solana goes through our own /api/rpc; everything else is direct. */
-export const CHECK_OPTIONS: CheckOptions = { rpc: '/api/rpc', timeoutMs: 15_000, retries: 1 };
+/**
+ * Where the browser reads from. Solana goes through our own /api/rpc; everything else is direct.
+ * trustless-gateway.link is left out here (the CLI keeps it): it often answers 525/526, and browsers
+ * log every failed third-party response to the console.
+ */
+export const CHECK_OPTIONS: CheckOptions = { rpc: '/api/rpc', timeoutMs: 15_000, retries: 1, gateways: ['https://gateway.pinata.cloud', 'https://ipfs.filebase.io'] };
 
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
