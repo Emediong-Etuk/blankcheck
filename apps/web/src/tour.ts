@@ -11,11 +11,11 @@ export function initTour(check: (job: string, o?: { scroll?: boolean }) => Promi
     { target: '#check-form', title: 'Paste any Nosana job', text: 'An address or an explorer link both work. No wallet, no sign-up. Let’s check a real job that Nosana marked “success”.' },
     {
       target: '#receipt', title: 'The receipt', text: 'BlankCheck reads the job’s public record and prints what it finds. This one says SUCCESS, and then the paper is empty: nothing that ran is shown.',
-      before: async () => { if (!document.querySelector('.stamp')) await check(BLANK_EXAMPLE, { scroll: false }); },
+      before: async () => { if (!document.querySelector('#receipt .stamp')) await check(BLANK_EXAMPLE, { scroll: false }); },
     },
     { target: '.vs-panel', title: '“Says” against “shows”', text: 'On the left, the status Nosana reports. On the right, what the public record actually contains. Private jobs look blank by design, so this is never an accusation.' },
     { target: '.proof-panel', title: 'Check the proof yourself', text: 'Every line links to its public source: the finishing transaction on Solana and the result file on IPFS. The bytes were hashed in your own browser.' },
-    { target: 'nav a[href="/network/"]', title: 'The whole network', text: 'See how often this happens across 10,000 completed jobs, and re-check a sample of them in your browser.' },
+    { target: 'nav a[href="/network/"]', title: 'The whole network', text: 'See how often this happens across 10,000 completed jobs, and re-check a sample of them in your browser. The last button opens the Network page.' },
   ];
 
   let i = 0;
@@ -48,8 +48,9 @@ export function initTour(check: (job: string, o?: { scroll?: boolean }) => Promi
     card.querySelector('.tour-count')!.textContent = `${i + 1} of ${steps.length}`;
     (card.querySelector('[data-act=back]') as HTMLButtonElement).disabled = i === 0;
     const next = card.querySelector('[data-act=next]') as HTMLButtonElement;
-    next.textContent = i === steps.length - 1 ? 'Done' : 'Next';
-    if (s.before) { next.disabled = true; next.textContent = 'Checking…'; await s.before(); next.disabled = false; next.textContent = i === steps.length - 1 ? 'Done' : 'Next'; }
+    const label = i === steps.length - 1 ? 'Open the Network page' : 'Next';
+    next.textContent = label;
+    if (s.before) { next.disabled = true; next.textContent = 'Checking…'; await s.before(); next.disabled = false; next.textContent = label; }
     if (!card) return;
     const t = document.querySelector<HTMLElement>(s.target);
     t?.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
@@ -96,7 +97,7 @@ export function initTour(check: (job: string, o?: { scroll?: boolean }) => Promi
       const act = (e.target as HTMLElement).closest('button')?.dataset.act;
       if (act === 'skip') close();
       else if (act === 'back' && i > 0) void show(i - 1);
-      else if (act === 'next') { if (i === steps.length - 1) close(); else void show(i + 1); }
+      else if (act === 'next') { if (i === steps.length - 1) { close(); location.assign('/network/'); } else void show(i + 1); }
     });
     document.body.append(spot, card);
     addEventListener('resize', place); addEventListener('scroll', place, true);
