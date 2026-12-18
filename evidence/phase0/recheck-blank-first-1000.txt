@@ -1,0 +1,17 @@
+{
+ "scan": "scan-2026-12-17T22-28-01-009Z.json",
+ "verdict": "BLANK",
+ "inScan": 136,
+ "refetched": 136,
+ "fetchErrors": 0,
+ "sameCidAsScan": 136,
+ "matchOldRule": 0,
+ "matchNewRule": 0,
+ "oldButNotNew": [],
+ "errorKinds": {
+  "Results were not collected before the timeout.": 1,
+  "Failed to post results to https": 1
+ },
+ "withNoErrors": 134,
+ "notCollected": 1
+}

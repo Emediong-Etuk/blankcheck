@@ -1,0 +1,18 @@
+{
+ "scan": "evidence/scans/scan-2026-12-18T12-05-34-240Z.json",
+ "verdict": "BLANK",
+ "inScan": 825,
+ "refetched": 825,
+ "fetchErrors": 0,
+ "sameCidAsScan": 825,
+ "matchOldRule": 0,
+ "matchNewRule": 0,
+ "oldButNotNew": [],
+ "errorKinds": {
+  "Results were not collected before the timeout.": 29,
+  "Failed to post results to https": 69,
+  "{}": 28
+ },
+ "withNoErrors": 699,
+ "notCollected": 29
+}
