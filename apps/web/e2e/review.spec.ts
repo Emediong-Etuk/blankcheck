@@ -108,5 +108,13 @@ test('6. no console errors or warnings while checking, with the real page header
   // Move between pages the way a visitor does, by clicking.
   await page.getByRole('link', { name: 'Network', exact: true }).click();
   await expect(page.locator('#headline-pct')).toHaveText('19.5%');
+  await page.goto('/?tour=1');
+  const card = page.getByRole('dialog');
+  for (let i = 0; i < 4; i++) {
+    await expect(card.getByRole('button', { name: 'Next' })).toBeEnabled();
+    await card.getByRole('button', { name: 'Next' }).click();
+    await page.evaluate(() => window.scrollBy(0, 300));
+  }
+  await page.waitForTimeout(500);
   expect(msgs).toEqual([]);
 });

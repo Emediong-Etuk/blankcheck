@@ -27,16 +27,19 @@ export function initTour(check: (job: string, o?: { scroll?: boolean }) => Promi
     if (!spot || !card) return;
     const t = document.querySelector<HTMLElement>(steps[i]!.target);
     if (!t) return;
+    // Page coordinates (position: absolute), so the spotlight scrolls with the page and needs no
+    // scroll handler (Firefox warns about scroll-linked positioning).
     const r = t.getBoundingClientRect();
+    const sx = scrollX, sy = scrollY;
     const pad = 8;
-    spot.style.top = `${r.top - pad}px`; spot.style.left = `${r.left - pad}px`;
+    spot.style.top = `${r.top + sy - pad}px`; spot.style.left = `${r.left + sx - pad}px`;
     spot.style.width = `${r.width + pad * 2}px`; spot.style.height = `${Math.min(r.height, innerHeight - 40) + pad * 2}px`;
     const cw = card.offsetWidth, ch = card.offsetHeight;
     let top = r.bottom + 16;
     if (top + ch > innerHeight - 8) top = Math.max(8, r.top - ch - 16);
     if (top < 8 || innerWidth < 560) top = innerHeight - ch - 12;
     const left = Math.min(Math.max(8, r.left), innerWidth - cw - 8);
-    card.style.top = `${top}px`; card.style.left = `${left}px`;
+    card.style.top = `${top + sy}px`; card.style.left = `${left + sx}px`;
   };
 
   async function show(n: number) {
@@ -54,15 +57,24 @@ export function initTour(check: (job: string, o?: { scroll?: boolean }) => Promi
     if (!card) return;
     const t = document.querySelector<HTMLElement>(s.target);
     t?.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
-    setTimeout(place, reducedMotion() ? 0 : 400);
     place();
+    // Place again once the page has stopped moving (scroll position unchanged for 4 frames).
+    let lastY = NaN, still = 0;
+    const t0 = performance.now();
+    const watch = () => {
+      if (!card) return;
+      still = scrollY === lastY ? still + 1 : 0;
+      lastY = scrollY;
+      if (still >= 4 || performance.now() - t0 > 2000) place(); else requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
     next.focus();
   }
 
   function close() {
     spot?.remove(); card?.remove(); spot = null; card = null;
     try { localStorage.setItem(DONE_KEY, '1'); } catch { /* private mode */ }
-    removeEventListener('resize', place); removeEventListener('scroll', place, true);
+    removeEventListener('resize', place);
     document.removeEventListener('keydown', onKey, true);
     const u = new URL(location.href); if (u.searchParams.has('tour')) { u.searchParams.delete('tour'); history.replaceState(null, '', u); }
     lastFocus?.focus();
@@ -100,7 +112,7 @@ export function initTour(check: (job: string, o?: { scroll?: boolean }) => Promi
       else if (act === 'next') { if (i === steps.length - 1) { close(); location.assign('/network/'); } else void show(i + 1); }
     });
     document.body.append(spot, card);
-    addEventListener('resize', place); addEventListener('scroll', place, true);
+    addEventListener('resize', place);
     document.addEventListener('keydown', onKey, true);
     void show(0);
   }
