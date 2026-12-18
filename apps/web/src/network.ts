@@ -1,5 +1,6 @@
 import './common.js';
 import { checkJob, VERDICTS, type VerdictCode } from '@blankcheck/core';
+import { countValue } from './count.js';
 import { CHECK_OPTIONS, fmtInt, fmtUtc, h, pct, reducedMotion, short, tone } from './common.js';
 
 interface Group { jobs: number; accounts: number; markedSuccess: number; nothingBehind: number; counts: Record<string, number> }
@@ -25,9 +26,8 @@ function countUp(el: HTMLElement, to: number, fmt: (n: number) => string) {
   if (reducedMotion()) { el.textContent = fmt(to); return; }
   const t0 = performance.now(), dur = 900;
   const tick = (t: number) => {
-    const k = Math.min(1, (t - t0) / dur);
-    el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)));
-    if (k < 1) counting = requestAnimationFrame(tick); else counting = 0;
+    el.textContent = fmt(countValue(t - t0, dur, to));
+    if (t - t0 < dur) counting = requestAnimationFrame(tick); else { counting = 0; el.textContent = fmt(to); }
   };
   counting = requestAnimationFrame(tick);
 }
