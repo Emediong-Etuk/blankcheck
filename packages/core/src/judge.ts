@@ -101,7 +101,8 @@ export function judge(ev: Evidence): Verdict {
 
   if (exitCodes.some((c) => c !== null && c !== 0)) return v('NONZERO');
   if (exitCodes.some((c) => c === null)) return v('UNCLEAR');
-  if (stopReason?.kind === 'time-limit') notes.push('It exited with 0, but only after reaching its time limit.');
+  if (stopReason?.kind === 'time-limit') notes.push('Cut short: it exited with 0, but only after reaching its time limit.');
+  if (stopReason?.kind === 'stopped') notes.push('Cut short: it exited with 0, but a step was stopped before it ended on its own.');
   return v('EXIT_0');
 }
 
@@ -133,6 +134,14 @@ function fmt(seconds: number): string {
   if (seconds < 120) return `${Math.round(seconds)} seconds`;
   if (seconds < 7200) return `${Math.round(seconds / 60)} minutes`;
   return `${(seconds / 3600).toFixed(1)} hours`;
+}
+
+/**
+ * A clean exit that didn't end on its own: a step was stopped, or the job ran into its time
+ * limit (expired). The verdict stays EXIT_0; the gate treats it as not clean unless --allow-killed.
+ */
+export function isCutShort(v: Verdict): boolean {
+  return v.code === 'EXIT_0' && (v.stopReason?.kind === 'stopped' || v.stopReason?.kind === 'time-limit');
 }
 
 /** Was this job killed by a signal only? Used by the gate's --allow-killed. */

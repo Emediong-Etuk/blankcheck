@@ -1,4 +1,4 @@
-import { cleanText, gate, VERDICTS, type CheckReport, type GateResult } from '@blankcheck/core';
+import { cleanText, gate, isCutShort, VERDICTS, type CheckReport, type GateResult } from '@blankcheck/core';
 
 const SHOWN = new Set(['EXIT_0']);
 
@@ -24,6 +24,7 @@ export function renderReport(r: CheckReport, s: Style, g: GateResult = gate(r.ve
   lines.push(`${s.bold('Job')}      ${c(r.job)}`);
   lines.push(`${s.bold('Verdict')}  ${tone(s.bold(v.label))}  ${s.dim(`(${v.code})`)}`);
   lines.push(`         ${v.sentence}`);
+  if (isCutShort(v)) lines.push(`         ${s.orange(s.bold('Cut short'))}: ${c(v.stopReason!.text, 240)}`);
   lines.push(`${s.bold('Source')}   ${v.sourceLabel}`);
   lines.push('');
   lines.push(s.bold('What Nosana says next to what the public record shows'));
@@ -76,6 +77,7 @@ export function agentView(r: CheckReport, g: GateResult) {
     claimedStatus: r.verdict.claimedStatus,
     exitCodes: r.verdict.exitCodes,
     stopReason: r.verdict.stopReason?.kind ?? null,
+    cutShort: isCutShort(r.verdict),
     // Host error texts are untrusted data: cleaned, capped and flagged as such.
     untrustedErrorTexts: r.verdict.errors.slice(0, 3).map((e) => cleanText(e, 160)),
     finishTx: r.proof.finishTx?.signature ?? null,

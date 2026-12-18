@@ -17,7 +17,8 @@ Usage
 
 Options
   --json             print JSON instead of text
-  --allow-killed     gate: pass jobs whose only non-zero exits are 137/143 (said in the output)
+  --allow-killed     gate: also pass jobs that were killed (exit 137/143) or cut short
+                     (exit 0 after a stop or the time limit). Said in the output.
   --wait <time>      gate: keep checking until the job is final, up to e.g. 90s, 30m, 2h
   --rpc <url>        Solana RPC (default: $SOLANA_RPC_URL, else the public mainnet RPC)
   --api <url>        Nosana index API (default: $NOSANA_API, else Nosana's dashboard API)

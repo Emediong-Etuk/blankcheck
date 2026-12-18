@@ -7,7 +7,8 @@ import { DISCRIMINATORS, decodeOutcome, type RpcTransaction } from '../src/chain
 import { base58Decode, cidFromDigest, equalBytes, sha256 } from '../src/bytes.js';
 import { fromIndexRecord, type IndexJob } from '../src/index-record.js';
 import { oneBlockFile } from '../src/ipfs.js';
-import { judge } from '../src/judge.js';
+import { isCutShort, judge } from '../src/judge.js';
+import { gate } from '../src/gate.js';
 import { JOBS_PROGRAM } from '../src/verdicts.js';
 import { bodyOf, FIXTURE_DIR, loadFixtures, replayFetch, type Fixture } from './replay.js';
 import { readFileSync } from 'node:fs';
@@ -102,6 +103,18 @@ describe('fixtures', () => {
       if (raw) expect(cidFromDigest(await sha256(bodyOf(raw)))).toBe(cid);
     }
     expect(n).toBeGreaterThan(0);
+  });
+
+  it('cut-short clean exits keep EXIT_0 but gate 1; --allow-killed passes them', () => {
+    const cut = fixtures.filter((f) => isCutShort(f.report.verdict));
+    expect(cut.length).toBeGreaterThan(0); // 6 on 18 Dec 2026
+    for (const f of cut) {
+      expect(f.report.verdict.code).toBe('EXIT_0');
+      expect(gate(f.report.verdict).exit).toBe(1);
+      expect(gate(f.report.verdict, { allowKilled: true }).exit).toBe(0);
+    }
+    const passed = fixtures.filter((f) => gate(f.report.verdict).exit === 0);
+    expect(passed.every((f) => f.report.verdict.code === 'EXIT_0' && !isCutShort(f.report.verdict))).toBe(true);
   });
 
   it('50 hand labels agree with judge()', () => {

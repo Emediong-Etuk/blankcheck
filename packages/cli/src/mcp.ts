@@ -15,6 +15,7 @@ const output = {
   claimedStatus: z.string().nullable(),
   exitCodes: z.array(z.number().nullable()),
   stopReason: z.string().nullable(),
+  cutShort: z.boolean(),
   untrustedErrorTexts: z.array(z.string()),
   finishTx: z.string().nullable(),
   resultCid: z.string().nullable(),

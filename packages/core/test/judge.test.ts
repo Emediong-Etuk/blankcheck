@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deriveStopReason, judge, onlyKilled, type Evidence } from '../src/judge.js';
+import { deriveStopReason, isCutShort, judge, onlyKilled, type Evidence } from '../src/judge.js';
 import { gate } from '../src/gate.js';
 import { fromIndexRecord } from '../src/index-record.js';
 import { VERDICT_ORDER, VERDICTS } from '../src/verdicts.js';
@@ -99,7 +99,7 @@ describe('judge: rules in order', () => {
     const v = judge(withResult(ok([{ exitCode: 0, status: 'success' }]), { timing: { startedAt: 0, endedAt: 3000, timeout: 3000 } }));
     expect(v.code).toBe('EXIT_0');
     expect(v.stopReason?.kind).toBe('time-limit');
-    expect(v.notes).toContain('It exited with 0, but only after reaching its time limit.');
+    expect(v.notes).toContain('Cut short: it exited with 0, but only after reaching its time limit.');
   });
   it('cleans hostile text in errors and status', () => {
     const v = judge(withResult({ status: 'success\u001b[31m', opStates: [], errors: ['\u001b[2Jboom\u202e<script>'] }));
@@ -159,8 +159,31 @@ describe('gate', () => {
     expect(gate(v(ok([{ exitCode: 1 }, { exitCode: 143 }])), { allowKilled: true }).exit).toBe(1);
     expect(gate(v(ok([{ exitCode: 0 }])), { allowKilled: true }).reasons.join(' ')).not.toContain('--allow-killed');
   });
+  it('a clean exit that was cut short (stopped or time limit) is gate 1, verdict unchanged', () => {
+    const stopped = v(ok([{ exitCode: 0, status: 'stopped' }]));
+    expect(stopped.code).toBe('EXIT_0');
+    expect(stopped.notes.join(' ')).toContain('Cut short');
+    expect(gate(stopped).exit).toBe(1);
+    expect(gate(stopped).reasons.join(' ')).toContain('Cut short');
+    const expired = v(ok([{ exitCode: 0, status: 'success' }]), { timing: { startedAt: 0, endedAt: 3600, timeout: 3600 } });
+    expect(expired.code).toBe('EXIT_0');
+    expect(gate(expired).exit).toBe(1);
+  });
+  it('--allow-killed accepts a cut-short clean exit, and says so', () => {
+    const g = gate(v(ok([{ exitCode: 0, status: 'stopped' }])), { allowKilled: true });
+    expect(g.exit).toBe(0);
+    expect(g.reasons.join(' ')).toContain('--allow-killed');
+  });
+  it('--allow-killed still cannot pass a cut-short job from the index alone', () => {
+    expect(gate(v(ok([{ exitCode: 0, status: 'stopped' }]), { source: 'index', bytes: 'not-checked' }), { allowKilled: true }).exit).toBe(2);
+  });
   it('--allow-killed still cannot pass on index-only evidence', () => {
     expect(gate(v(ok([{ exitCode: 137 }]), { source: 'index', bytes: 'not-checked' }), { allowKilled: true }).exit).toBe(2);
+  });
+  it('isCutShort', () => {
+    expect(isCutShort(v(ok([{ exitCode: 0, status: 'stopped' }])))).toBe(true);
+    expect(isCutShort(v(ok([{ exitCode: 0 }])))).toBe(false);
+    expect(isCutShort(v(ok([{ exitCode: 143, status: 'stopped' }])))).toBe(false);
   });
   it('onlyKilled', () => {
     expect(onlyKilled(v(ok([{ exitCode: 137 }])))).toBe(true);
