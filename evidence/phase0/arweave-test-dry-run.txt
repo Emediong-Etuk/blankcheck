@@ -1,0 +1,25 @@
+This is exactly what would become PUBLIC and PERMANENT on Arweave:
+
+Data: {
+  "v": 1,
+  "job": "4nfxSNr6NzMs8zHT6NpH5VGm8SednvF1CUPmkPh2CXZC",
+  "deployer": "AP9ceZyrcRZjGnbKKi8yM1EsHCqgKyGyXbTQxAC7SPFa",
+  "host": "DbNtATb3HNW7WwBCLSrJBMiPF9d7QQQhcBm3jeCvpX3p",
+  "market": "EzuHhkrhmV98HWzREsgLenKj2iHdJgrKmzfL8psP8Aso",
+  "startedAt": 1797544959,
+  "endedAt": 1797544999,
+  "finishTx": "4Q2KsRtaFp4mLa8GbY1Fa1KmyGt9ttJjz6qQbxg3mnrabxECw5SBVnv7tMP187yMEqg4K2phqgkf3Gy7Xc1PYgW7",
+  "publicResultCid": "QmcjeQMrdPN6VX77CbYYWQE73FKFzWvuD3orBpheT7QZEU",
+  "publicVerdict": "BLANK",
+  "commitment": "018cd4a692dd1d24ec807c39b5d7377a7c94b7745334497806a7c1367ca5338a",
+  "ops": []
+}
+Tags: App-Name: BlankCheck
+      App-Version: 0.0.0-phase0
+      Content-Type: application/json
+      Nosana-Job: 4nfxSNr6NzMs8zHT6NpH5VGm8SednvF1CUPmkPh2CXZC
+      BlankCheck-Purpose: phase0-test (not a deployer seal)
+Signer (throwaway key, no funds): CJnx9fpHMgoqaPjUahHzZAgUwzzCTZ7Hkx1qUaS1RZCT
+Data item id: AHi5NyOUdPO0z0LCq28wF639HfZszqeoC3a32zDtaaY   size: 856 bytes   signature valid locally: true
+
+Dry run only. Nothing was sent. Re-run with --upload after the owner says yes.
