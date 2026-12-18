@@ -14,7 +14,8 @@
     "typecheck": "tsc -p packages/core/tsconfig.json && tsc -p packages/cli/tsconfig.json",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
-    "check": "npm run build && node packages/cli/dist/cli.js"
+    "check": "npm run build && node packages/cli/dist/cli.js",
+    "test:live": "vitest run --config vitest.live.config.ts"
   },
   "devDependencies": {
     "@ardrive/turbo-sdk": "2.2.0",
