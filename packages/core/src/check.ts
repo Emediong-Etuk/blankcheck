@@ -105,8 +105,14 @@ export async function checkJob(input: string, opts: CheckOptions = {}): Promise<
     const hinted = pick ? [pick] : [];
     if (hinted.length > 0) {
       for (const e of hinted) {
-        const tx = await getTransaction(rpc, e.signature!, net);
-        const o = tx ? decodeOutcome(tx, job, typeof e.instructionIndex === 'number' ? e.instructionIndex : undefined) ?? decodeOutcome(tx, job) : null;
+        // The public RPC sometimes answers null for a transaction it has; ask once more before giving up.
+        let tx = await getTransaction(rpc, e.signature!, net);
+        if (!tx) tx = await getTransaction(rpc, e.signature!, net);
+        if (!tx) {
+          outages.push(`Solana: the RPC did not return transaction ${e.signature!.slice(0, 16)}…`);
+          throw new SourceError('transaction not returned', 'outage', rpc);
+        }
+        const o = decodeOutcome(tx, job, typeof e.instructionIndex === 'number' ? e.instructionIndex : undefined) ?? decodeOutcome(tx, job);
         if (o) outcomes.push(o);
         else notes.push('Nosana\'s index lists a transaction that does not decode as this job\'s outcome on Solana; it was ignored.');
       }
@@ -123,7 +129,7 @@ export async function checkJob(input: string, opts: CheckOptions = {}): Promise<
     }
   } catch (e) {
     chainOk = false;
-    outages.push(`Solana: ${(e as Error).message}`);
+    if ((e as Error).message !== 'transaction not returned') outages.push(`Solana: ${(e as Error).message}`);
   }
 
   const resultTx = [...outcomes].reverse().find((o) => o.name === 'finish' || o.name === 'complete') ?? null;
