@@ -112,6 +112,15 @@ describe('failure handling', () => {
     expect(gate(r.verdict).exit).toBe(2);
   });
 
+  it('Solana answering null for the finish transaction → outage, index fallback, no pass', async () => {
+    const nul = (x: Exchange) => (isRpc(x) && x.body?.includes('getTransaction') ? { ...x, text: '{"jsonrpc":"2.0","result":null,"id":1}' } : undefined);
+    const r = await run(clean, nul);
+    expect(r.outages.join(' ')).toMatch(/did not return transaction/);
+    expect(r.notes.join(' ')).not.toMatch(/does not decode/);
+    expect(r.verdict.source).toBe('index');
+    expect(gate(r.verdict).exit).toBe(2);
+  });
+
   it('a 429 from Solana is treated the same way', async () => {
     const r = await run(clean, (x) => (isRpc(x) ? new Response('{}', { status: 429 }) : undefined));
     expect(r.verdict.source).toBe('index');

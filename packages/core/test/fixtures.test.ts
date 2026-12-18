@@ -9,7 +9,8 @@ import { fromIndexRecord, type IndexJob } from '../src/index-record.js';
 import { oneBlockFile } from '../src/ipfs.js';
 import { judge } from '../src/judge.js';
 import { JOBS_PROGRAM } from '../src/verdicts.js';
-import { bodyOf, loadFixtures, replayFetch, type Fixture } from './replay.js';
+import { bodyOf, FIXTURE_DIR, loadFixtures, replayFetch, type Fixture } from './replay.js';
+import { readFileSync } from 'node:fs';
 
 const fixtures = loadFixtures();
 const nowOf = (f: Fixture) => () => f.report.checkedAt;
@@ -45,8 +46,8 @@ describe('fixtures', () => {
       const idx = judge(fromIndexRecord(indexRecord(f)));
       if (idx.code !== f.report.verdict.code) diffs.push(`${f.address}: index ${idx.code}, chain+ipfs ${f.report.verdict.code}`);
     }
-    // Reported, not hidden: any disagreement is listed in TEST_REPORT.md.
-    expect(diffs.length).toBeLessThanOrEqual(Math.ceil(fixtures.length * 0.02));
+    // On 222 jobs captured 18 Dec 2026 there were none. Any new one must be looked at, not tolerated.
+    expect(diffs).toEqual([]);
   });
 
   it('agrees with the scan.mjs verdicts, apart from the documented BLANK → UNDELIVERED split', () => {
@@ -101,5 +102,14 @@ describe('fixtures', () => {
       if (raw) expect(cidFromDigest(await sha256(bodyOf(raw)))).toBe(cid);
     }
     expect(n).toBeGreaterThan(0);
+  });
+
+  it('50 hand labels agree with judge()', () => {
+    const hand = JSON.parse(readFileSync(`${FIXTURE_DIR}../hand-labels.json`, 'utf8')) as { labels: Record<string, string> };
+    const entries = Object.entries(hand.labels);
+    expect(entries).toHaveLength(50);
+    const disagree = entries.filter(([a, l]) => fixtures.find((f) => f.address === a)?.report.verdict.code !== l)
+      .map(([a, l]) => `${a}: hand ${l}, judge ${fixtures.find((f) => f.address === a)?.report.verdict.code}`);
+    expect(disagree).toEqual([]);
   });
 });
