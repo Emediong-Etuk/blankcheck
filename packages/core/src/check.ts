@@ -69,7 +69,11 @@ export async function checkJob(input: string, opts: CheckOptions = {}): Promise<
   const rpc = opts.rpc ?? DEFAULT_RPC;
   const gateways = opts.gateways ?? DEFAULT_GATEWAYS;
   const now = opts.now ?? (() => Math.floor(Date.now() / 1000));
-  const net: NetOptions = { ...(opts.fetch ? { fetch: opts.fetch } : {}), ...(opts.timeoutMs ? { timeoutMs: opts.timeoutMs } : {}) };
+  const net: NetOptions = {
+    ...(opts.fetch ? { fetch: opts.fetch } : {}),
+    ...(opts.timeoutMs !== undefined ? { timeoutMs: opts.timeoutMs } : {}),
+    ...(opts.retries !== undefined ? { retries: opts.retries } : {}),
+  };
   const outages: string[] = [];
   const notes: string[] = [];
 
@@ -107,7 +111,12 @@ export async function checkJob(input: string, opts: CheckOptions = {}): Promise<
         else notes.push('Nosana\'s index lists a transaction that does not decode as this job\'s outcome on Solana; it was ignored.');
       }
       chainActivity = true;
-    } else {
+    }
+    // Skip the (slow) scan only when the index says the job is still queued or running and lists no
+    // outcome: that can only yield "Still going", which never passes the gate.
+    const stillGoing = hinted.length === 0 && record !== null && events !== null && (record.state === 0 || record.state === 1);
+    if (outcomes.length === 0 && !stillGoing) {
+      // No usable hint: ask Solana for the job's own transactions.
       const r = await outcomesFromChain(rpc, job, net);
       outcomes = r.outcomes;
       chainActivity = r.anyActivity;
