@@ -117,7 +117,7 @@ describe('fixtures', () => {
     expect(passed.every((f) => f.report.verdict.code === 'EXIT_0' && !isCutShort(f.report.verdict))).toBe(true);
   });
 
-  it('50 hand labels agree with judge()', () => {
+  it('50 labels by the AI agent (not a person) agree with judge()', () => {
     const hand = JSON.parse(readFileSync(`${FIXTURE_DIR}../hand-labels.json`, 'utf8')) as { labels: Record<string, string> };
     const entries = Object.entries(hand.labels);
     expect(entries).toHaveLength(50);

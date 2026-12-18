@@ -1,11 +1,11 @@
 # Test report
 
-**Date:** 18 December 2026. **Commit:** `755ed84`. **Scope so far:** the core checker and the CLI. Sealing, the scanner and the website are not built yet, so they are not tested yet.
+**Date:** 18 December 2026. **Commit:** `0644fda` and later. **Scope so far:** the core checker and the CLI. Sealing, the scanner and the website are not built yet, so they are not tested yet.
 
 ## Commands
 
 ```bash
-npm test                 # offline: 94 tests, no network
+npm test                 # offline: 99 tests, no network
 npm run coverage         # same, with coverage
 npm run test:live        # 8 checks against Nosana mainnet, Solana and IPFS
 npm run typecheck        # TypeScript strict, both packages and their tests
@@ -15,10 +15,10 @@ npm run typecheck        # TypeScript strict, both packages and their tests
 
 | Suite | Tests | Result |
 |---|---|---|
-| `judge.test.ts`: every verdict rule and boundary, stop reasons, gate, index mapping | 35 | pass |
+| `judge.test.ts`: every verdict rule and boundary, stop reasons, gate (including cut short), index mapping | 39 | pass |
 | `bytes.test.ts`: base58 against `@solana/kit`, CIDs, dag-pb, text cleaning, input parsing | 12 | pass |
 | `property.test.ts`: 20,000 random or broken records per property | 3 | pass |
-| `fixtures.test.ts`: 222 real jobs replayed offline, decoder against `@nosana/kit`, 50 hand labels | 8 | pass |
+| `fixtures.test.ts`: 222 real jobs replayed offline, decoder against `@nosana/kit`, cut-short gate, 50 agent labels | 9 | pass |
 | `failure.test.ts`: outages, 429s, slow and half replies, wrong bytes, lying index, null transactions | 18 | pass |
 | `ipfs.test.ts`: results split over many blocks | 4 | pass |
 | `cli.test.ts`: `--wait`, report safety, MCP tool | 14 | pass |
@@ -34,7 +34,8 @@ npm run typecheck        # TypeScript strict, both packages and their tests
 - **Our transaction decoder agrees with `@nosana/kit`** on every recorded transaction, and our discriminators equal `@nosana/jobs-program`'s.
 - **Nosana's index alone gives the same verdict as the chain check for all 222.** The index trims logs, but not anything the verdict depends on.
 - **Against `scan.mjs`:** 20 jobs moved from BLANK to UNDELIVERED, the documented split. No other changes.
-- **Hand labels:** 50 jobs (every 4th by address) were labelled by reading their raw facts with no verdict shown ([`fixtures/label-sheet.txt`](fixtures/label-sheet.txt), [`fixtures/hand-labels.json`](fixtures/hand-labels.json)). **50 of 50 agree** with `judge()`. One judgement call is flagged: job `DevjwrML…` has a step whose status is "stopped" with exit code 0. The rules say EXIT_0, with the stop reason shown, but a reader might not call that clean.
+- **Labels by the AI agent, not a person:** 50 jobs (every 4th by address) were labelled by Claude, the AI agent building this project, reading their raw facts with no verdict shown ([`fixtures/label-sheet.txt`](fixtures/label-sheet.txt), [`fixtures/hand-labels.json`](fixtures/hand-labels.json)). 50 of 50 agree with `judge()`. That checks that the code does what its rules say. It is **not** an independent human review, because the same agent wrote both the rules and the code. The one judgement call it raised (job `DevjwrML…`, a step "stopped" with exit code 0) led to a rule change: a clean exit that was cut short now gets gate 1.
+- **Labels by a person: waiting.** Greg has a sheet of 15 jobs with no verdicts shown ([`fixtures/person-label-sheet.md`](fixtures/person-label-sheet.md)). `npx tsx scripts/fixtures/compare-person.mts` will compare the answers with `judge()` and the gate. Results go here, including any disagreement.
 - Result bytes were proven two ways: 126 by raw blocks hashed directly, and 80 by rebuilding the one-block file and hashing it. Each of the 80 rebuilt files also matched its raw block wherever both were recorded.
 
 ## What broke, and how it was fixed
