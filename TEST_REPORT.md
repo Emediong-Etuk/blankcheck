@@ -1,0 +1,55 @@
+# Test report
+
+**Date:** 18 December 2026. **Commit:** `755ed84`. **Scope so far:** the core checker and the CLI. Sealing, the scanner and the website are not built yet, so they are not tested yet.
+
+## Commands
+
+```bash
+npm test                 # offline: 94 tests, no network
+npm run coverage         # same, with coverage
+npm run test:live        # 8 checks against Nosana mainnet, Solana and IPFS
+npm run typecheck        # TypeScript strict, both packages and their tests
+```
+
+## Counts
+
+| Suite | Tests | Result |
+|---|---|---|
+| `judge.test.ts`: every verdict rule and boundary, stop reasons, gate, index mapping | 35 | pass |
+| `bytes.test.ts`: base58 against `@solana/kit`, CIDs, dag-pb, text cleaning, input parsing | 12 | pass |
+| `property.test.ts`: 20,000 random or broken records per property | 3 | pass |
+| `fixtures.test.ts`: 222 real jobs replayed offline, decoder against `@nosana/kit`, 50 hand labels | 8 | pass |
+| `failure.test.ts`: outages, 429s, slow and half replies, wrong bytes, lying index, null transactions | 18 | pass |
+| `ipfs.test.ts`: results split over many blocks | 4 | pass |
+| `cli.test.ts`: `--wait`, report safety, MCP tool | 14 | pass |
+| `mainnet.live.test.ts` (live, run separately) | 8 | pass, 18 Dec |
+
+**Coverage** (core, v8): `judge.ts`, `gate.ts` and `index-record.ts` have **100% of statements and branches**, as required. Across all core files: 93.9% of statements and 88.8% of branches. The lowest branch coverage is in `chain.ts` (59%: the paths for missing loaded addresses and malformed instruction data), `ipfs.ts` (81%) and `net.ts` (81%).
+
+## Real records
+
+- **222 real jobs** in `fixtures/jobs/`, captured 18 Dec 2026 from the 10,000-job scan, spread over days and accounts. Every HTTP exchange is recorded, so each job replays offline.
+- Verdicts: 61 EXIT_0, 32 NONZERO, 31 BLANK, 26 LOST, 21 FAILED, 20 UNDELIVERED, 16 NO_RESULT, 15 UNCLEAR.
+- All 222 were **checked against Solana and IPFS**, and all replay to the same verdict.
+- **Our transaction decoder agrees with `@nosana/kit`** on every recorded transaction, and our discriminators equal `@nosana/jobs-program`'s.
+- **Nosana's index alone gives the same verdict as the chain check for all 222.** The index trims logs, but not anything the verdict depends on.
+- **Against `scan.mjs`:** 20 jobs moved from BLANK to UNDELIVERED, the documented split. No other changes.
+- **Hand labels:** 50 jobs (every 4th by address) were labelled by reading their raw facts with no verdict shown ([`fixtures/label-sheet.txt`](fixtures/label-sheet.txt), [`fixtures/hand-labels.json`](fixtures/hand-labels.json)). **50 of 50 agree** with `judge()`. One judgement call is flagged: job `DevjwrML…` has a step whose status is "stopped" with exit code 0. The rules say EXIT_0, with the stop reason shown, but a reader might not call that clean.
+- Result bytes were proven two ways: 126 by raw blocks hashed directly, and 80 by rebuilding the one-block file and hashing it. Each of the 80 rebuilt files also matched its raw block wherever both were recorded.
+
+## What broke, and how it was fixed
+
+1. **A fail-open bug in `judge()`.** A status of `"success"` followed by a hidden escape sequence was cleaned to `"success"` and judged as success. Fix: decide on the raw text, and clean only for display. Found by a unit test.
+2. **Nosana's own IPFS gateway can't prove bytes.** It ignores `?format=raw`, so 0 of 18 matched in Phase 0. Fix: use gateways that serve raw blocks, or rebuild a one-block file exactly and hash it.
+3. **Too slow at first:** 7–11 seconds per check. Fix: read the index in parallel, fetch only the one transaction that matters, and race the gateways. Now 1.4–3 seconds on warm runs, 5 seconds cold.
+4. **The public Solana RPC sometimes returns `null` for a transaction it has.** One fixture was captured that way and was wrongly reported as "does not decode". Fix: ask once more, and if it's still `null`, report it as an outage and fall back to the labelled index, which can't pass.
+5. **A bogus transaction hint from the index** was ignored, but the checker then relied on the index. Fix: it now asks Solana for the job's own transactions first.
+6. Test-side problems, not product bugs: fast-check 5 has no default export, the replay helper refused unrecorded requests before tampering could run, and identical test chunks were stored once.
+
+## What still isn't covered
+
+- **No real result larger than one block has been seen** (the largest is 160,752 bytes). The multi-block path is tested only on synthetic data built the way IPFS builds it.
+- Seal, match, forgery tests, the scanner, the website, browser tests, accessibility, Lighthouse, the load test (10,000 jobs) and the privacy traffic test: these come with their phases.
+- The live tests are run by hand; CI and scheduled runs are not set up yet.
+- The CLI has not been tested on a clean machine from the README, or through `npx`. It isn't on npm yet.
+- Branch coverage below 100% in `chain.ts`, `ipfs.ts` and `net.ts` (see above).
