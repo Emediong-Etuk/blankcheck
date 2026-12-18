@@ -1,0 +1,20 @@
+  7393   73.9%  Shows exit code 0
+   825    8.3%  Says success, shows nothing that ran
+  1069   10.7%  Says success, result lost on upload
+   409    4.1%  Says success, exit code is not 0
+   181    1.8%  Says failed
+    64    0.6%  Completed with no result at all
+    59    0.6%  Cannot tell from the public record
+
+Marked success: 9696 of 10000
+Of those, 2303 (23.8%) do not show exit code 0
+Distinct deployers: 51; the biggest posted 83.2%
+
+"Success" with nothing behind it (blank or lost):
+  All jobs                     1894 of 9696 (19.5%), 10000 jobs, 51 accounts
+  Without the biggest account  899 of 1434 (62.7%), 1679 jobs, 50 accounts
+  Without the two biggest      857 of 1117 (76.7%), 1355 jobs, 49 accounts
+  Of the 49 other accounts with a success, 6 had one that shows a clean exit
+
+Saved scan-2026-12-18T12-05-34-240Z.json
+sha256 1ac08d31af0d9c0be9e2e6a740bc929ea39133038835b0a3ac45914fd0bbf28e
