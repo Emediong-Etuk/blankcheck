@@ -1,0 +1,60 @@
+{
+ "jobs": 1000,
+ "byPayment": {
+  "credits": 982,
+  "payer==project": 18
+ },
+ "byPaymentAndDefinition": {
+  "credits | own definition": 929,
+  "payer==project | own definition": 13,
+  "payer==project | shared definition": 5,
+  "credits | shared definition": 53
+ },
+ "byPaymentAndLogistics": {
+  "credits | deployment-manager | send=null receive=null | public ops=1": 927,
+  "payer==project | cli | send=api-listen receive=api-listen | public ops=0": 6,
+  "payer==project | null | send=api receive=api | public ops=0": 5,
+  "credits | null | send=api receive=api | public ops=0": 53,
+  "credits | deployment-manager | send=null receive=null | public ops=2": 2,
+  "payer==project | null | send=null receive=null | public ops=1": 7
+ },
+ "metaKeysSeen": {
+  "trigger": 923,
+  "(none)": 65,
+  "trigger,system_requirements": 12
+ },
+ "payerEqualsProjectAccounts": [
+  {
+   "project": "924BrWsyS5eLN2NgCBiYqoi6mGxGDmeqpbueJHW2NWeZ",
+   "jobs": 6,
+   "sharedDefinition": 0,
+   "types": [
+    "cli"
+   ]
+  },
+  {
+   "project": "7RnWNcrd4UAMTG2sHz7ZdX2ahQsGk5jCFwo1qcr5QNz7",
+   "jobs": 4,
+   "sharedDefinition": 4,
+   "types": [
+    null
+   ]
+  },
+  {
+   "project": "GaEavHav3GdgFEpqzrNHPRLyAywseJ4hr296jBFm78xZ",
+   "jobs": 7,
+   "sharedDefinition": 0,
+   "types": [
+    null
+   ]
+  },
+  {
+   "project": "5UmbWfP1uvcy8z93YoeaiRE6A3e7VT3moqa3AwEKE47y",
+   "jobs": 1,
+   "sharedDefinition": 1,
+   "types": [
+    null
+   ]
+  }
+ ]
+}
