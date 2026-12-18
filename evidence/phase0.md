@@ -4,12 +4,12 @@ Started 18 December 2026. Every number here comes from a command in this repo, w
 
 | # | Check | Result |
 |---|---|---|
-| 1 | Re-run the first scan, scan 10,000+ jobs | **Works.** Day 1 of 10,000 done; more days still to run |
+| 1 | Re-run the first scan, scan 10,000+ jobs | **Works.** 10,000 jobs over 12–18 Dec, split by day (see the review section) |
 | 2 | Decode 20 finish transactions, check the bytes | **Works with a change** (gateway choice) |
 | 3 | Finish-to-close time for 50 jobs | **Works** |
-| 4 | CORS and rate limits | **Works with a change** (Solana RPC blocks browsers) |
+| 4 | CORS and rate limits | **Works with a change** (Solana RPC blocks browsers; our own key or a proxy, not Ironforge's) |
 | 5 | Private job, read full result with API key | **Waiting** for Nosana credits |
-| 6 | Who is the deployer when paying with credits | **Partly answered, waiting** for credits to confirm |
+| 6 | Who is the deployer when paying with credits | **Answered for the deployment manager** (a Nosana-held vault, whoever pays); the CLI route waits for credits |
 | 7 | Test receipt on Arweave | **Waiting** for the owner's yes (dry run works) |
 | 8 | Scanner credit use per day | **Works** on paper; confirm with the first real run |
 
@@ -46,7 +46,7 @@ Live counters move, as expected: `/api/jobs/outcomes?hours=24` returned `{"finis
 
 The 59 "Can't tell" jobs are indexed as completed, but their result status is `running` (48), `stopped` (7) or missing (4). Failing closed is correct for them.
 
-**Still to do:** scan again on at least three more days, and report how the numbers move. Each 10,000-job scan uses 200 of the API's 3,000 calls a day.
+**By day:** see the review section below. Each 10,000-job scan uses 200 of the API's 3,000 calls a day.
 
 ## 2. Chain and bytes for 20 jobs
 
@@ -126,5 +126,83 @@ Both fit well inside $70. The numbers assume billing per second of run time, whi
 
 ## Decisions (18 Dec, Greg)
 
-- **Credit-paid seals:** shown as information, labelled **"Signed by the key named in the job"**. The gate stays at 1 for these by default. An opt-in `--trust-named-key` flag lets whoever runs the gate accept them, and the output says the flag was used. The CLI makes a fresh key for each job, so the public key in the job definition can't link an owner's jobs together. Only the public key goes in the job; the secret key stays in the owner's reveal file.
+- **Credit-paid seals** (revised in the review below): shown as information, labelled **"Signed by the key named in the job"**. The gate stays at 1 for these by default. An opt-in `--trust-named-key` flag lets whoever runs the gate accept them, and the output says the flag was used. The CLI makes a fresh key for each job, so the public key in the job definition can't link an owner's jobs together. Only the public key goes in the job; the secret key stays in the owner's reveal file.
 - **Arweave test:** no test receipt for someone else's job. The first upload will be a seal of one of our own jobs, after the credits arrive and after Greg says yes.
+
+## Review changes (18 Dec, from Greg's Phase 0 review)
+
+### R1. A key in the job definition: only the CLI route can work
+
+Deployment-manager private jobs all share one on-chain definition, `QmZPu3Qq8eUpME3NrieQ1YFWrQm2xsyD4E4AMx3e3CuR85`. Its send and receive both point to `https://deployment-manager.k8s.prd.nos.ci/deployments/jobs/%%global.job%%/…`, and `ops` is empty. The real definition is fetched privately, so a key placed in it is never public. **The deployment-manager route can't carry a named key.**
+
+The other route is job `FsH34LW8H3tgTTrANrPrjGJkiQLiQ5ft8TFbpBWyaTen`: posted by the CLI (`type: "cli"`), paid with credits, with send and receive logistics `api-listen` and a public `meta` (`{"trigger":"cli"}`). Its definition `QmYBbVdWFgfoTEdPT7mnaXJz6zQzfKb1Pts4A5B9kDMBph` is also shared by other CLI jobs (for example the self-paid account `924BrW…`), because the content is identical. Adding our public key to `meta` is what would make a definition unique and public.
+
+**The 1-minute window.** `ApiListenResultReturnStrategy.js` waits `1 * 60 * 1000` ms (its comment says 2 minutes; the code says 1) for the poster to collect the result. After that it rejects with `Results were not collected before the timeout.`, the host publishes a blank result with that error, and the result is gone for the owner too. FsH34 is one such job.
+
+**Plan when credits arrive:** post one private job through the CLI route with `api-listen` logistics and our fresh public key in `meta`. Check that the key appears in the public definition on IPFS, and that `seal` collects the result in time.
+- The `seal`/`watch` command must already be listening when the job ends. If it misses the window, it says plainly: "The result was not collected within 1 minute of the job ending, so the host did not keep it. Nothing can be sealed for this job." It exits non-zero and writes no receipt.
+- **If this route fails,** credit-paid seals are labelled **"Signer not verified"**, shown as information only, and never pass the gate. There is no flag to override that.
+- **If it works,** the label is "Signed by the key named in the job", and the gate still gives 1 unless `--trust-named-key` is used.
+
+### R2. "Payer = project" does not mean a user's own wallet
+
+`node scripts/phase0/definitions-and-payers.mjs 20` → [`phase0/definitions-and-payers.json`](phase0/definitions-and-payers.json), [`.txt`](phase0/definitions-and-payers.txt). In 1,000 recent jobs, 982 were paid with credits and 18 had payer = project. Those 18 came from 4 accounts:
+
+| Account | Jobs | What it posts | Likely key holder |
+|---|---|---|---|
+| `7RnWNc…` | 4 | the deployment manager's shared definition | Nosana vault |
+| `5UmbWf…` | 1 | the deployment manager's shared definition | Nosana vault |
+| `924BrW…` | 6 | the shared CLI `api-listen` definition | the user (CLI wallet) |
+| `GaEavH…` | 7 | its own public definition with 1 op, no logistics | the user |
+
+In every posting transaction sampled, the `project` signs as `authority`, and the fee payer is the project or the credits account. One vault (`5Wp6xM…`) posts both deployment-manager jobs and shared-definition jobs. **Signatures can't show who holds a key.** So the rule is: if a job's definition sends or receives through the deployment manager, its deployer is treated as a Nosana-held vault, whoever paid. A seal for such a job can only be "Signed by the deployer" if Nosana itself signed it, and that never counts as the owner's seal. For other jobs, "Signed by the deployer" means exactly that: the job's on-chain deployer key signed. It does not claim who holds that key.
+
+### R3. Stricter LOST rule: neither number changes
+
+`node scripts/phase0/recheck-lost.mjs <scan> <out> LOST` refetches every LOST job and tests both rules.
+- First 1,000: **112 of 112** match `Failed to publish the job result`. The CID is unchanged for all 112. ([output](phase0/recheck-lost-first-1000.txt))
+- 10,000: **1,069 of 1,069** match, CIDs unchanged. One job also has an unrelated "Failed to post results" error. ([output](phase0/recheck-lost-10k.txt))
+
+The published 112 stands.
+
+### R4. Blank results with a delivery error get their own verdict
+
+`node scripts/phase0/recheck-lost.mjs <scan> <out> BLANK` → [first 1,000](phase0/recheck-blank-first-1000.txt), [10,000](phase0/recheck-blank-10k.txt). No job had more than one error.
+
+| BLANK jobs | First 1,000 | 10,000 |
+|---|---|---|
+| no error | 134 | 699 |
+| `Failed to post results to <deployment manager>.` (from `ApiResultReturnStrategy.js`) | 1 | 69 |
+| `Results were not collected before the timeout.` (from `ApiListenResultReturnStrategy.js`) | 1 | 29 |
+| an error with no text (`{}`) | 0 | 28 |
+
+**Change:** a new verdict `UNDELIVERED`, shown as "Success, but the result was never delivered". It comes after LOST and before BLANK, with gate 1, and shows the host's error word for word (cleaned for display). It covers both delivery errors: either way the owner may not have the result either. A blank result with an empty error stays `BLANK`, with the note "an error was recorded but has no text".
+
+**Effect on published numbers:** the first 1,000 become 134 blank and 2 undelivered (was 136 blank). "Success with nothing behind it" stays 248 of 958, and counts UNDELIVERED with BLANK and LOST.
+
+### R5. The 10,000 jobs, day by day
+
+`node scripts/phase0/by-day.mjs evidence/scans/scan-2026-12-18T12-05-34-240Z.json` → [`phase0/by-day.txt`](phase0/by-day.txt). The biggest accounts are worked out within each day. 12 and 18 Dec are partial days.
+
+| Day (UTC) | Jobs | Success with nothing behind it: all | without biggest | without two biggest | Accounts | Biggest share |
+|---|---|---|---|---|---|---|
+| 12 Dec | 463 | 100/445 (22.5%) | 39/65 (60.0%) | 27/53 (50.9%) | 15 | 82.5% |
+| 13 Dec | 1,028 | 225/981 (22.9%) | 125/169 (74.0%) | 93/137 (67.9%) | 23 | 80.4% |
+| 14 Dec | 1,768 | 329/1,731 (19.0%) | 167/279 (59.9%) | 152/158 (96.2%) | 26 | 82.5% |
+| 15 Dec | 1,976 | 326/1,945 (16.8%) | 121/178 (68.0%) | 31/87 (35.6%) | 19 | 89.8% |
+| 16 Dec | 1,901 | 341/1,841 (18.5%) | 153/188 (81.4%) | 103/138 (74.6%) | 24 | 87.7% |
+| 17 Dec | 1,872 | 401/1,795 (22.3%) | 202/264 (76.5%) | 96/158 (60.8%) | 28 | 82.2% |
+| 18 Dec | 992 | 172/958 (18.0%) | 92/291 (31.6%) | 64/75 (85.3%) | 15 | 67.6% |
+
+**How it moves:** across all jobs the share is steady, between 16.8% and 22.9% each day. Leaving out the biggest accounts makes it swing widely (31.6% to 96.2%), because what is left is a few small accounts, and one account can dominate a day. Any figure "without the biggest" must always come with its sample size.
+
+### R6. Solana RPC for the public site
+
+We won't depend on the Ironforge key that ships with `@nosana/kit`. The site will use our own free RPC key locked to our domain, or the small stateless proxy (allowing only `getTransaction`, `getAccountInfo` and `getSignaturesForAddress`). Greg creates the account when we reach the website. Node, the CLI and the scanner use whatever RPC the user sets in `SOLANA_RPC_URL`, and fall back to the public mainnet RPC.
+
+### R7. Snapshots under 30 KB
+
+Each scanner snapshot will be **at most 30,000 bytes**, checked before signing and enforced by a test. At 4 runs a day from 19 Dec to 28 Feb (72 days), that is 288 snapshots and at most 8,640,000 bytes, inside the 10,485,760-byte lifetime limit, with about 1.8 MB to spare.
+- **Format:** a summary, a table of deployers (an index, not names on the site), and one compact entry per job (address and a one-letter verdict, about 47 bytes). About 500 new jobs per 6-hour run comes to about 24 KB.
+- **If a run's jobs don't fit,** the snapshot covers the newest jobs that fit and states the exact time range it covers. It never silently drops jobs.
+- **Keys:** the 10 MiB cap is per key and per IP address. The scanner uses its own upload key, and receipts and any Arweave copy of the website use different keys. Uploads from our own machine share one IP's 10 MiB, so the website's Arweave copy needs its own byte budget (to plan with the website).
