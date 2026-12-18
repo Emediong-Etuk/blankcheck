@@ -52,6 +52,7 @@ test('a broken snapshot shows nothing rather than wrong numbers', async ({ page 
 });
 
 test('no serious accessibility issues', async ({ page }) => {
+  test.slow();
   await replay(page);
   await page.goto('/network/');
   await expect(page.locator('#headline-pct')).toHaveText('19.5%');

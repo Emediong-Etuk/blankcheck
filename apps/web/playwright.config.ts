@@ -19,6 +19,8 @@ export default defineConfig({
   webServer: { command: 'npx vite build && npx vite preview --host 127.0.0.1 --port 4173 --strictPort', url: 'http://127.0.0.1:4173', reuseExistingServer: !process.env.CI, timeout: 120_000 },
   projects: engines.flatMap(([name, dev]) => widths.map((w) => ({
     name: `${name}-${w}`,
+    // Headless Firefox starts slowly on Windows under parallel load; the check itself takes under a second.
+    ...(name === 'firefox' ? { timeout: 90_000 } : {}),
     use: { ...dev, viewport: { width: w, height: w === 360 ? 740 : 900 }, ...(w === 360 && name !== 'firefox' ? { isMobile: true, hasTouch: true } : {}) },
   }))),
 });

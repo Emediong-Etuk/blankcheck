@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { cspErrors, EXAMPLES, replay } from './replay.js';
 
-const ALLOWED = new Set(['rpc', 'dashboard.k8s.prd.nos.ci', 'gateway.pinata.cloud', 'ipfs.filebase.io', 'trustless-gateway.link', 'nosana.mypinata.cloud']);
+const ALLOWED = new Set(['rpc', 'dashboard.k8s.prd.nos.ci', 'gateway.pinata.cloud', 'ipfs.filebase.io', 'nosana.mypinata.cloud']);
 
 test('the cursor is already in the box', async ({ page }) => {
   await replay(page);
@@ -14,7 +14,7 @@ test('a clean exit prints a full receipt and passes', async ({ page }) => {
   const hosts = await replay(page);
   await page.goto('/');
   await page.getByRole('button', { name: 'A clean exit' }).click();
-  await expect(page.locator('.stamp')).toHaveText('Clean exit');
+  await expect(page.locator('#receipt .stamp')).toHaveText('Clean exit');
   await expect(page.locator('#verdict-h')).toHaveText('Shows a clean exit');
   await expect(page.locator('.proof-panel .yes')).toHaveText('Yes');
   await expect(page.locator('.badge')).toContainText('Gate 0: clean');
@@ -27,9 +27,9 @@ test('a blank result prints one word and empty paper', async ({ page }) => {
   await replay(page);
   await page.goto('/');
   await page.getByRole('button', { name: 'A blank result' }).click();
-  await expect(page.locator('.stamp')).toHaveText('Nothing shown');
-  await expect(page.locator('.receipt .rl.big')).toHaveText('SUCCESS');
-  await expect(page.locator('.blank-strip')).toBeVisible();
+  await expect(page.locator('#receipt .stamp')).toHaveText('Nothing shown');
+  await expect(page.locator('#receipt .rl.big')).toHaveText('SUCCESS');
+  await expect(page.locator('#receipt .blank-strip')).toBeVisible();
   await expect(page.locator('.vs .says-val')).toHaveText('“success”');
   await expect(page.locator('.badge')).toContainText('Gate 1: not clean');
 });
@@ -38,14 +38,14 @@ test('a lost result says so, with the host note', async ({ page }) => {
   await replay(page);
   await page.goto('/');
   await page.getByRole('button', { name: 'A lost result' }).click();
-  await expect(page.locator('.stamp')).toHaveText('Result lost');
+  await expect(page.locator('#receipt .stamp')).toHaveText('Result lost');
   await expect(page.locator('#verdict-h')).toHaveText('Success, but the result was lost');
 });
 
 test('a share link opens the same check', async ({ page }) => {
   await replay(page);
   await page.goto(`/?job=${EXAMPLES.blank}`);
-  await expect(page.locator('.stamp')).toHaveText('Nothing shown');
+  await expect(page.locator('#receipt .stamp')).toHaveText('Nothing shown');
   await expect(page.locator('#job')).toHaveValue(EXAMPLES.blank);
 });
 
@@ -54,7 +54,7 @@ test('an explorer link with spaces works', async ({ page }) => {
   await page.goto('/');
   await page.locator('#job').fill(`   https://explorer.nosana.com/jobs/${EXAMPLES.clean}  `);
   await page.keyboard.press('Enter');
-  await expect(page.locator('.stamp')).toHaveText('Clean exit');
+  await expect(page.locator('#receipt .stamp')).toHaveText('Clean exit');
 });
 
 test('bad input is explained and nothing is fetched', async ({ page }) => {
@@ -71,11 +71,11 @@ test('keyboard only: tab to an example and press Enter', async ({ page, browserN
   test.skip(browserName === 'webkit', 'Safari does not tab to buttons by default');
   await replay(page);
   await page.goto('/');
-  await page.keyboard.press('Tab'); // Check button
-  await page.keyboard.press('Tab'); // first example
+  // From the box: the Check button, the "What runs where" link, then the first example.
+  for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'A clean exit' })).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.stamp')).toHaveText('Clean exit');
+  await expect(page.locator('#receipt .stamp')).toHaveText('Clean exit');
 });
 
 test('Solana down: falls back to the index, labelled, and cannot pass', async ({ page }) => {
@@ -120,12 +120,13 @@ test('hostile text in a job record is shown as text, never run', async ({ page }
 });
 
 test('no serious accessibility issues: home and a result', async ({ page }) => {
+  test.slow(); // axe scans the page twice
   await replay(page);
   await page.goto('/');
   const a = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(a.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
   await page.getByRole('button', { name: 'A blank result' }).click();
-  await expect(page.locator('.stamp')).toBeVisible();
+  await expect(page.locator('#receipt .stamp')).toBeVisible();
   await page.waitForTimeout(2500);
   const b = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(b.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
@@ -134,7 +135,7 @@ test('no serious accessibility issues: home and a result', async ({ page }) => {
 test('nothing overflows sideways', async ({ page }) => {
   await replay(page);
   await page.goto(`/?job=${EXAMPLES.clean}`);
-  await expect(page.locator('.stamp')).toBeVisible();
+  await expect(page.locator('#receipt .stamp')).toBeVisible();
   const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(over).toBeLessThanOrEqual(0);
 });
@@ -142,7 +143,7 @@ test('nothing overflows sideways', async ({ page }) => {
 test('runs under the strict Content Security Policy with no violations', async ({ page }) => {
   await replay(page);
   await page.goto('/?job=' + EXAMPLES.clean);
-  await expect(page.locator('.stamp')).toHaveText('Clean exit');
+  await expect(page.locator('#receipt .stamp')).toHaveText('Clean exit');
   await page.goto('/network/');
   await expect(page.locator('#bars tbody tr')).toHaveCount(8);
   await page.goto('/?tour=1');

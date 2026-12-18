@@ -5,7 +5,7 @@
 ## Commands
 
 ```bash
-npm test                 # offline: 113 tests, no network
+npm test                 # offline: 126 tests, no network
 npm run coverage         # same, with coverage
 npm run test:live        # 8 checks against Nosana mainnet, Solana and IPFS
 npm run typecheck        # TypeScript strict: core, CLI and website
@@ -59,6 +59,18 @@ npm run e2e              # website in Chromium, Firefox and WebKit at 360, 768 a
 2. Flipping the account switch in the first second let the opening count-up animation write 19.5% back over the new figure. Fixed: a new render cancels the animation.
 3. Vite inlined small font files as `data:` URLs, which the security policy blocks, so some fonts would have failed silently on the real site. Fixed: no asset inlining. Found only after the tests started applying the real policy.
 4. The hidden result area still showed an empty receipt on the home page (seen in screenshots, not by a test). Fixed.
+
+## Live-site review, 18 Dec: seven fixes, one test each
+
+| # | Problem | Cause | Fix | Test |
+|---|---|---|---|---|
+| 1 | Network headline showed -2.4% at the start of its count-up | The browser's frame time can be a little earlier than the start time, so progress went negative | `countValue()` clamps progress to 0–1 and the value to 0–final | `apps/web/test/count.test.ts` (20,000 random frame times); `e2e/review.spec.ts` 1 records every value shown |
+| 2 | Job 4nfxSNr6… said "Stop reason: none recorded", but its run was ended by the deployer | We read only the `complete` transaction that added the result later, not the earlier `end` | The checker now reads the `end` transaction on Solana and compares its signer with the job's deployer (in all 9 saved jobs with an `end`, the deployer signed it). Shown as "Stopped by the deployer" with the transaction link, in the site, CLI and MCP. Display only: no verdict, gate or count changes | `failure.test.ts` (deployer, another account, unreadable `end`, ended with no result); all 222 fixtures replay to the same verdicts; `cli.test.ts`; `e2e/review.spec.ts` 2 |
+| 3 | "Everything is checked in your browser" overstated it | Solana data comes through our relay | The site and README now say what runs in the browser, what the relay does, and what that means for trust. `SECURITY.md` lists the relay as a trust limit | `e2e/review.spec.ts` 3; `apps/web/test/docs.test.ts` |
+| 4 | Empty right side of the first screen on desktop | — | A receipt prints a real blank job by itself, from its saved record (no network), right of the box on desktop and below it on phones, instantly with reduced motion | `e2e/review.spec.ts` 4 (layout, no requests, no animations with reduced motion) |
+| 5 | The tour ended without going anywhere | — | The last step's button is "Open the Network page" | `e2e/review.spec.ts` 5 |
+| 6 | Console errors and warnings during a check | Four sources: our `Permissions-Policy` named an obsolete feature (Chrome warning); `trustless-gateway.link` often answers 525, and browsers log every failed third-party response; Safari warns about COOP without COEP; Firefox logged an error for cross-document view transitions on every link click | Removed `interest-cohort`; the site races Pinata, Filebase and Nosana's file gateway (the CLI keeps trustless as a fallback); removed COOP (no windows or popups to protect); replaced view transitions with a CSS fade-in. Cancelled requests to losing gateways are deliberate and are not console messages | `e2e/review.spec.ts` 6: no console errors or warnings across three checks and a click to the Network page, with all the real page headers applied, in all three engines |
+| 7 | Live links not at the top of the README | — | Live site and `?tour=1` links are the README's first lines | `apps/web/test/docs.test.ts` |
 
 ## What still isn't covered
 

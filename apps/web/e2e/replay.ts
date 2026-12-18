@@ -3,8 +3,21 @@ import type { Page, Route } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 /** The same Content Security Policy the host serves, from public/_headers. */
-// upgrade-insecure-requests is dropped here only: the test server is plain http on 127.0.0.1 (the host is https).
-export const CSP = /Content-Security-Policy: (.+)/.exec(readFileSync(new URL('../public/_headers', import.meta.url), 'utf8'))![1]!.trim().replace(/;\s*upgrade-insecure-requests/, '');
+/** Every header the host sends on pages, read from public/_headers (the "/*" block). */
+export const PAGE_HEADERS: Record<string, string> = (() => {
+  const text = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
+  const block = text.split(/\r?\n(?=\S)/).find((b) => b.startsWith('/*'))!;
+  const out: Record<string, string> = {};
+  for (const line of block.split(/\r?\n/).slice(1)) {
+    const m = /^\s+([\w-]+):\s*(.+)$/.exec(line);
+    if (m) out[m[1]!.toLowerCase()] = m[2]!.trim();
+  }
+  // Dropped here only: the test server is plain http on 127.0.0.1 (the host is https).
+  out['content-security-policy'] = out['content-security-policy']!.replace(/;\s*upgrade-insecure-requests/, '');
+  delete out['strict-transport-security'];
+  return out;
+})();
+export const CSP = PAGE_HEADERS['content-security-policy']!;
 import { bodyOf, loadFixtures, type Exchange, type Fixture } from '../../../packages/core/test/replay.js';
 
 export const fixtures: Fixture[] = loadFixtures();
@@ -24,6 +37,8 @@ export interface ReplayOptions {
   down?: string[];
   /** Replace a reply. Return undefined to keep the recorded one. */
   override?: (url: string) => { status: number; body: string; contentType?: string } | undefined;
+  /** Unrecorded requests: 'fail' like a network error (default), or 'hang' like a slow gateway the page later cancels. */
+  unrecorded?: 'fail' | 'hang';
 }
 
 export async function replay(page: Page, opts: ReplayOptions = {}) {
@@ -36,7 +51,7 @@ export async function replay(page: Page, opts: ReplayOptions = {}) {
     if (local && u.pathname !== '/api/rpc') {
       if (req.resourceType() !== 'document') return route.continue();
       const r = await route.fetch();
-      return route.fulfill({ response: r, headers: { ...r.headers(), 'content-security-policy': CSP } });
+      return route.fulfill({ response: r, headers: { ...r.headers(), ...PAGE_HEADERS } });
     }
     hosts.add(local ? 'rpc' : u.host);
     if (opts.down?.includes(local ? 'rpc' : u.host)) return route.abort('failed');
@@ -44,7 +59,7 @@ export async function replay(page: Page, opts: ReplayOptions = {}) {
     if (o) return route.fulfill({ status: o.status, body: o.body, contentType: o.contentType ?? 'application/json' });
     const url = local ? PUBLIC_RPC : req.url();
     const x = all.get(key(req.method(), url, req.postData()));
-    if (!x) return route.abort('failed');
+    if (!x) return opts.unrecorded === 'hang' ? undefined : route.abort('failed');
     return route.fulfill({
       status: x.status,
       body: Buffer.from(bodyOf(x)),

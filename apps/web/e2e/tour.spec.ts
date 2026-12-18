@@ -9,7 +9,7 @@ test('?tour=1 starts the tour, it runs a real check, and it stays closed', async
   await expect(card.locator('h2')).toHaveText('Paste any Nosana job');
   await card.getByRole('button', { name: 'Next' }).click();
   await expect(card.locator('h2')).toHaveText('The receipt');
-  await expect(page.locator('.stamp')).toHaveText('Nothing shown');
+  await expect(page.locator('#receipt .stamp')).toHaveText('Nothing shown');
   await expect(card.getByRole('button', { name: 'Next' })).toBeEnabled();
   await page.keyboard.press('ArrowRight');
   await expect(card.locator('h2')).toHaveText('“Says” against “shows”');
@@ -39,15 +39,14 @@ test('the tour card stays on screen at every step', async ({ page }) => {
   await page.goto('/?tour=1');
   const card = page.getByRole('dialog');
   for (let i = 0; i < 5; i++) {
-    await expect(card.getByRole('button', { name: /Next|Done/ })).toBeEnabled();
-    await page.waitForTimeout(600);
-    const b = (await card.boundingBox())!;
+    await expect(card.getByRole('button', { name: /Next|Open the Network page/ })).toBeEnabled();
+    // The card glides into place; wait for it to settle on screen.
     const vp = page.viewportSize()!;
-    expect(b.x).toBeGreaterThanOrEqual(0);
-    expect(b.y).toBeGreaterThanOrEqual(0);
-    expect(b.x + b.width).toBeLessThanOrEqual(vp.width + 1);
-    expect(b.y + b.height).toBeLessThanOrEqual(vp.height + 1);
-    await card.getByRole('button', { name: /Next|Done/ }).click();
+    await expect.poll(async () => {
+      const b = (await card.boundingBox())!;
+      return b.x >= 0 && b.y >= 0 && b.x + b.width <= vp.width + 1 && b.y + b.height <= vp.height + 1;
+    }, { timeout: 5000 }).toBe(true);
+    await card.getByRole('button', { name: /Next|Open the Network page/ }).click();
   }
   await expect(card).toBeHidden();
 });
