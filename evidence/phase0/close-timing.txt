@@ -1,0 +1,12 @@
+{
+ "sampled": 50,
+ "closed": 50,
+ "notClosed": 0,
+ "notClosedVerdicts": [],
+ "medianMinutes": 64.7,
+ "minMinutes": 60.3,
+ "maxMinutes": 64.8,
+ "crossChecked": 10,
+ "crossCheckAgree": 10
+}
+Saved evidence/phase0/close-timing.json
