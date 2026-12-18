@@ -33,6 +33,11 @@ export interface Proof {
   host: string | null;
   deployer: string | null;
   market: string | null;
+  /**
+   * Who ended the run, from the job's `end` transaction on Solana: shown as the stop reason when the
+   * result itself records none. For display only: it never changes the verdict or the gate.
+   */
+  ended: { signature: string; blockTime: number | null; by: 'deployer' | 'other' } | null;
 }
 
 export interface CheckReport {
@@ -142,8 +147,19 @@ export async function checkJob(input: string, opts: CheckOptions = {}): Promise<
   const stopTx = outcomes.find((o) => o.name === 'stop') ?? null;
   const proof: Proof = {
     finishTx: null, resultCid: null, bytesMatch: null, gateway: null, route: null, resultBytes: null, blocks: null,
-    host: null, deployer: record?.project ?? null, market: record?.market ?? null,
+    host: null, deployer: record?.project ?? null, market: record?.market ?? null, ended: null,
   };
+  // `end` is signed by the account that ended the run. Compare it with the job's deployer.
+  const endedFrom = (o: Outcome): NonNullable<Proof['ended']> => ({
+    signature: o.signature, blockTime: o.blockTime, by: o.host !== null && o.host === record?.project ? 'deployer' : 'other',
+  });
+  // When the result came later in a `complete`, read the earlier `end` too (alongside the bytes).
+  const endEvent = Array.isArray(events) ? [...events].reverse().find((e) => e.type === 'End' && typeof e.signature === 'string') : undefined;
+  const endedLater: Promise<Proof['ended']> = chainOk && resultTx?.name === 'complete' && !endTx && endEvent
+    ? getTransaction(rpc, endEvent.signature!, net)
+      .then((tx) => { const o = tx ? decodeOutcome(tx, job) : null; return o?.name === 'end' ? endedFrom(o) : null; })
+      .catch(() => null)
+    : Promise.resolve(null);
 
   // 3. Decide what the chain says, then fetch and hash the bytes.
   let ev: Evidence;
@@ -153,6 +169,7 @@ export async function checkJob(input: string, opts: CheckOptions = {}): Promise<
     proof.finishTx = { signature: t.signature, instruction: t.name, slot: t.slot, blockTime: t.blockTime };
     proof.host = resultTx?.host ?? endTx?.host ?? null;
     proof.resultCid = resultTx?.cid ?? null;
+    if (endTx) proof.ended = endedFrom(endTx);
     if (record?.ipfsResult && proof.resultCid && record.ipfsResult !== proof.resultCid) {
       notes.push("Nosana's index shows a different result CID from the one on Solana. Solana's is used.");
     }
@@ -189,5 +206,6 @@ export async function checkJob(input: string, opts: CheckOptions = {}): Promise<
     if (chainOk) notes.push('No finishing transaction was found on Solana yet.');
   }
 
+  proof.ended ??= await endedLater;
   return { job, checkedAt: now(), verdict: judge(ev), proof, indexVerdict, outages, notes };
 }

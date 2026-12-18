@@ -206,4 +206,46 @@ describe('failure handling', () => {
     expect(steps).toEqual(['index', 'chain', 'bytes']);
     expect(r.verdict.code).toBe('EXIT_0');
   });
+
+  describe('who ended the run (display only)', () => {
+    const JOB = '4nfxSNr6NzMs8zHT6NpH5VGm8SednvF1CUPmkPh2CXZC';
+    const END = '4f8D86iTgttPMJgEe34CxUtCHgiose2Aw6cPYzyDsyWEddK1H7yxJ1sDrc1qwPoYhznAuyZwGGPuX9yved3VWcPY';
+    const fx = () => loadFixtures().find((f) => f.address === JOB)!;
+
+    it('reads the end transaction on Solana: ended by the deployer, verdict and gate unchanged', async () => {
+      const f = fx();
+      const r = await checkJob(JOB, { fetch: replayFetch(f), now: () => f.report.checkedAt, retries: 0 });
+      expect(r.proof.ended).toEqual({ signature: END, blockTime: 1797544999, by: 'deployer' });
+      expect(r.verdict.code).toBe(f.report.verdict.code);
+      expect(r.verdict.code).toBe('BLANK');
+      expect(r.verdict.stopReason).toEqual(f.report.verdict.stopReason);
+      expect(gate(r.verdict).exit).toBe(gate(f.report.verdict).exit);
+      expect(r.outages).toEqual([]);
+    });
+
+    it('an end signed by an account that is not the deployer says so', async () => {
+      const f = fx();
+      const tamper = (x: Exchange) => (x.url.endsWith('/jobs/' + JOB) && x.text
+        ? { ...x, text: JSON.stringify({ ...JSON.parse(x.text), project: '11111111111111111111111111111111' }) } : undefined);
+      const r = await checkJob(JOB, { fetch: replayFetch(f, tamper), now: () => f.report.checkedAt, retries: 0 });
+      expect(r.proof.ended?.by).toBe('other');
+      expect(r.verdict.code).toBe('BLANK');
+    });
+
+    it('if the end transaction cannot be read, nothing else changes and no outage is reported', async () => {
+      const f = fx();
+      const tamper = (x: Exchange) => (x.body?.includes(END) ? 'drop' as const : undefined);
+      const r = await checkJob(JOB, { fetch: replayFetch(f, tamper), now: () => f.report.checkedAt, retries: 0 });
+      expect(r.proof.ended).toBeNull();
+      expect(r.verdict.code).toBe('BLANK');
+      expect(r.outages).toEqual([]);
+    });
+
+    it('a job ended with no result records who ended it', async () => {
+      const f = loadFixtures().find((x) => x.report.verdict.code === 'NO_RESULT' && x.report.proof.finishTx?.instruction === 'end')!;
+      const r = await checkJob(f.address, { fetch: replayFetch(f), now: () => f.report.checkedAt, retries: 0 });
+      expect(r.proof.ended?.signature).toBe(f.report.proof.finishTx!.signature);
+      expect(r.verdict.code).toBe('NO_RESULT');
+    });
+  });
 });

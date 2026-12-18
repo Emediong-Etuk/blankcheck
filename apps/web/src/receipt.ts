@@ -31,11 +31,13 @@ function linesFor(r: CheckReport): Line[] {
     out.push({ t: 'text', v: v.code === 'STOPPED' ? 'STOPPED' : 'ENDED', cls: 'big' });
     out.push({ t: 'blank' });
     out.push({ t: 'text', v: 'NO RESULT WAS EVER RECORDED', cls: 'center is-notshown' });
+    if (r.proof.ended) out.push({ t: 'text', v: r.proof.ended.by === 'deployer' ? 'STOPPED BY DEPLOYER' : 'ENDED BY ANOTHER ACCOUNT', cls: 'center dim' });
   } else if (nothing) {
     // The point of the whole site: one word, then empty paper.
     out.push({ t: 'text', v: status || 'SUCCESS', cls: 'big' });
     out.push({ t: 'blank' });
     if (v.code !== 'BLANK' && v.errors[0]) out.push({ t: 'text', v: `NOTE: ${v.errors[0].slice(0, 90)}`, cls: 'wrap dim' });
+    if (r.proof.ended) out.push({ t: 'text', v: r.proof.ended.by === 'deployer' ? 'STOPPED BY DEPLOYER' : 'ENDED BY ANOTHER ACCOUNT', cls: 'center dim' });
   } else {
     out.push({ t: 'kv', k: 'NOSANA SAYS', v: status || '—' });
     out.push({ t: 'rule' });
@@ -44,6 +46,7 @@ function linesFor(r: CheckReport): Line[] {
       out.push({ t: 'kv', k: `STEP ${i + 1}`, v: c === null ? 'NO EXIT CODE' : `EXIT ${c}`, cls: c === 0 ? 'is-shown' : 'is-notshown' }));
     if (v.exitCodes.length > 12) out.push({ t: 'text', v: `+ ${v.exitCodes.length - 12} MORE STEPS`, cls: 'center dim' });
     if (v.stopReason) out.push({ t: 'text', v: `STOP: ${v.stopReason.kind.toUpperCase().replace('-', ' ')}`, cls: 'center dim' });
+    else if (r.proof.ended) out.push({ t: 'text', v: r.proof.ended.by === 'deployer' ? 'STOPPED BY DEPLOYER' : 'ENDED BY ANOTHER ACCOUNT', cls: 'center dim' });
   }
 
   if (r.proof.resultCid || r.proof.finishTx) {

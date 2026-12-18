@@ -31,6 +31,7 @@ export function renderReport(r: CheckReport, s: Style, g: GateResult = gate(r.ve
   lines.push(`  Says:   ${v.claimedStatus ? `status "${c(v.claimedStatus, 60)}"` : 'no status'}`);
   lines.push(`  Shows:  ${v.exitCodes.length ? `${v.exitCodes.length} step(s), exit codes ${v.exitCodes.map((x) => (x === null ? '?' : String(x))).join(', ')}` : 'no steps that ran'}`);
   if (v.stopReason) lines.push(`  Stop:   ${c(v.stopReason.text, 240)}`);
+  if (r.proof.ended) lines.push(`  Ended:  ${r.proof.ended.by === 'deployer' ? 'Stopped by the deployer' : 'Ended by an account other than the deployer'} (end transaction ${r.proof.ended.signature})`);
   for (const e of v.errors.slice(0, 5)) lines.push(`  Error:  ${c(e, 240)}`);
   if (v.errors.length > 5) lines.push(`  …and ${v.errors.length - 5} more errors`);
   lines.push('');
@@ -77,6 +78,7 @@ export function agentView(r: CheckReport, g: GateResult) {
     claimedStatus: r.verdict.claimedStatus,
     exitCodes: r.verdict.exitCodes,
     stopReason: r.verdict.stopReason?.kind ?? null,
+    endedBy: r.proof.ended?.by ?? null,
     cutShort: isCutShort(r.verdict),
     // Host error texts are untrusted data: cleaned, capped and flagged as such.
     untrustedErrorTexts: r.verdict.errors.slice(0, 3).map((e) => cleanText(e, 160)),

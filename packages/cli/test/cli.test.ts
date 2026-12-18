@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { gate, type CheckReport } from '@blankcheck/core';
+import { gate, judge, type CheckReport } from '@blankcheck/core';
 import { loadFixtures, replayFetch } from '../../core/test/replay.js';
 import { checkUntilFinal, isFinal, parseDuration } from '../src/wait.js';
 import { agentView, ansi, plain, renderReport } from '../src/report.js';
@@ -127,5 +127,18 @@ describe('MCP server', () => {
     const client = await connect(replayFetch(f), f.report.checkedAt);
     const res = await client.callTool({ name: 'check_job', arguments: { job: 'x'.repeat(40) } });
     expect(res.isError).toBe(true);
+  });
+});
+
+describe('who ended the run', () => {
+  it('the report and the agent view say who ended it, from the proof', () => {
+    const base = { job: 'J', checkedAt: 0, indexVerdict: null, outages: [], notes: [] };
+    const verdict = judge({ source: 'chain+ipfs', found: true, state: 'COMPLETED', resultOnChain: 'present', bytes: 'ok', result: { status: 'success', opStates: [] } });
+    const proof = { finishTx: null, resultCid: null, bytesMatch: true, gateway: null, route: null, resultBytes: null, blocks: null, host: null, deployer: null, market: null,
+      ended: { signature: 'SIG123', blockTime: 1, by: 'deployer' as const } };
+    const text = renderReport({ ...base, verdict, proof }, plain);
+    expect(text).toContain('Stopped by the deployer (end transaction SIG123)');
+    expect(agentView({ ...base, verdict, proof }, gate(verdict)).endedBy).toBe('deployer');
+    expect(agentView({ ...base, verdict, proof: { ...proof, ended: null } }, gate(verdict)).endedBy).toBeNull();
   });
 });
