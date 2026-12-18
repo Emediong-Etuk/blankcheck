@@ -1,0 +1,738 @@
+{
+ "takenAt": "2026-12-18T12:12:27.358Z",
+ "rpc": "public mainnet-beta",
+ "gateways": [
+  "https://gateway.pinata.cloud",
+  "https://trustless-gateway.link"
+ ],
+ "jobs": [
+  {
+   "address": "4nfxSNr6NzMs8zHT6NpH5VGm8SednvF1CUPmkPh2CXZC",
+   "verdictFromIndex": "BLANK",
+   "indexSays": {
+    "state": 2,
+    "status": "success",
+    "ipfsResult": "QmcjeQMrdPN6VX77CbYYWQE73FKFzWvuD3orBpheT7QZEU",
+    "node": "DbNtATb3HNW7WwBCLSrJBMiPF9d7QQQhcBm3jeCvpX3p"
+   },
+   "events": [
+    "Assign",
+    "End",
+    "Complete",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "4Q2KsRtaFp4mLa8GbY1Fa1KmyGt9ttJjz6qQbxg3mnrabxECw5SBVnv7tMP187yMEqg4K2phqgkf3Gy7Xc1PYgW7",
+    "slot": 482765715,
+    "blockTime": 1797545025,
+    "instruction": "complete",
+    "failed": null
+   },
+   "onChainJobAccount": "4nfxSNr6NzMs8zHT6NpH5VGm8SednvF1CUPmkPh2CXZC",
+   "jobAccountMatches": true,
+   "chainCid": "QmcjeQMrdPN6VX77CbYYWQE73FKFzWvuD3orBpheT7QZEU",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 96,
+    "jsonEqualsIndex": true
+   }
+  },
+  {
+   "address": "5WFH9wnKuBV7LrwX3b52xPop8zYDQSTczpcGAL9mic6W",
+   "verdictFromIndex": "LOST",
+   "indexSays": {
+    "state": 2,
+    "status": "success",
+    "ipfsResult": "QmTWr7BfTiKEAw7JrhC1E2KzaoRCehxFrrDSohZS4JyPFV",
+    "node": "6LFK1kCexmMxfgYH7ebt2Ao76Eg2ajbHegR7L7Tc5J1h"
+   },
+   "events": [
+    "List",
+    "Work",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "5CssrKM56tWUYYMakzkGHCxjm8vcuwDjhTULMDe4nnLNxser6967os6NJdbw5xPFgv4fd7yz8jGQqSfbo1n1Gk3L",
+    "slot": 482678808,
+    "blockTime": 1797526226,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "5WFH9wnKuBV7LrwX3b52xPop8zYDQSTczpcGAL9mic6W",
+   "jobAccountMatches": true,
+   "chainCid": "QmTWr7BfTiKEAw7JrhC1E2KzaoRCehxFrrDSohZS4JyPFV",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 144,
+    "jsonEqualsIndex": true
+   }
+  },
+  {
+   "address": "2egD5B5qAXEHHHAkNQ7Ma8dxYwNF7P7n6Y7PJ8i2ASz2",
+   "verdictFromIndex": "NONZERO",
+   "indexSays": {
+    "state": 2,
+    "status": "success",
+    "ipfsResult": "QmNaGP51xvo78oTeAayPxVuJ7JSd3suCdEAZvEfHPSKAph",
+    "node": "F5Hi9TEU3HGqu7gGMWfsFge5aq4ujFBYLyPKZNGKJdHN"
+   },
+   "events": [
+    "List",
+    "Work",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "3Bj3te41LobRJcwMQJ8HHDu7auLA5CahL2RDZkuHCkbFQjFMHPKCfkYcj2KpHnmyUYWv4PUS4Rxt2ZtAnomHkAxJ",
+    "slot": 482712435,
+    "blockTime": 1797533458,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "2egD5B5qAXEHHHAkNQ7Ma8dxYwNF7P7n6Y7PJ8i2ASz2",
+   "jobAccountMatches": true,
+   "chainCid": "QmNaGP51xvo78oTeAayPxVuJ7JSd3suCdEAZvEfHPSKAph",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 143254,
+    "jsonEqualsIndex": false
+   }
+  },
+  {
+   "address": "B9NrG31ua1cV3S243N9ffjkng4KDbpTR6mijq8iuKaH9",
+   "verdictFromIndex": "NONZERO",
+   "indexSays": {
+    "state": 2,
+    "status": "success",
+    "ipfsResult": "QmcPN9shaDkDkyJfpn3bpJE87p4gkFKYPAFsGXZtqQ3T9r",
+    "node": "8d2EFhvSkMHAdR3iULxK5AsLoT6RRJYqQZ8WXkw27gdk"
+   },
+   "events": [
+    "List",
+    "Work",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "5LCon5fjWGaSJ5NhWo9JGs4kPSYW5qLpw76RXkKQaTXChLSrkxfg8454HAMfS5WrHiqdHY37zpwgo723MWboxLiS",
+    "slot": 482678831,
+    "blockTime": 1797526231,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "B9NrG31ua1cV3S243N9ffjkng4KDbpTR6mijq8iuKaH9",
+   "jobAccountMatches": true,
+   "chainCid": "QmcPN9shaDkDkyJfpn3bpJE87p4gkFKYPAFsGXZtqQ3T9r",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 42107,
+    "jsonEqualsIndex": false
+   }
+  },
+  {
+   "address": "DsPNtJSG1FX4mBCtJxpVdyUNkj1E8svGjAShZ4Us3sau",
+   "verdictFromIndex": "NO_RESULT",
+   "indexSays": {
+    "state": 2,
+    "status": null,
+    "ipfsResult": null,
+    "node": "DytPhPyM3GFQLBVwsT9ykQJcWVAGPC8DsMtgqZo23Pio"
+   },
+   "events": [
+    "Assign",
+    "End"
+   ],
+   "finishTx": {
+    "signature": "4vrJEHLvhXgCQecvY6Xa5KG7skphypDhc1hthE9g37zu71oFynEJCqc4jDLX91xT2T9pf2j9qoKRh29tmKMZsRbV",
+    "slot": 482761925,
+    "blockTime": 1797544200,
+    "instruction": "end",
+    "failed": null
+   },
+   "onChainJobAccount": "DsPNtJSG1FX4mBCtJxpVdyUNkj1E8svGjAShZ4Us3sau",
+   "jobAccountMatches": true,
+   "chainCid": null,
+   "chainResultEmpty": true,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": true
+  },
+  {
+   "address": "CYr3r9e8GDq6WLC1teYBYUDb7iWuuHbibCZqjKZJUQVt",
+   "verdictFromIndex": "FAILED",
+   "indexSays": {
+    "state": 2,
+    "status": "failed",
+    "ipfsResult": "QmQSXKUx9cXqZ5G1VaPkKvKWxUPexdj8ks1uygzstjbnuv",
+    "node": "7Qm8JnTZRs7MbE1hXX3jAEvKfBwv421mRkszBsbfhihH"
+   },
+   "events": [
+    "Assign",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "3SPuNt78vhEEw7aAnZr1zgFvkyXx53bvXfc5t4UyCxm9tfWyEciYtNyS5ynJ5XidSDAJHrG6hkbg3GZiCXQXVvNs",
+    "slot": 482754116,
+    "blockTime": 1797542502,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "CYr3r9e8GDq6WLC1teYBYUDb7iWuuHbibCZqjKZJUQVt",
+   "jobAccountMatches": true,
+   "chainCid": "QmQSXKUx9cXqZ5G1VaPkKvKWxUPexdj8ks1uygzstjbnuv",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 95,
+    "jsonEqualsIndex": true
+   }
+  },
+  {
+   "address": "2bXZMEP7XAvPPm2B9p428cgENuiSLtYCj5opUjnsAViz",
+   "verdictFromIndex": "EXIT_0",
+   "indexSays": {
+    "state": 2,
+    "status": "success",
+    "ipfsResult": "QmcfHQytBwmLWz8Lohcsc7U2KQc6WCYqY8nTFgQvkwbKdD",
+    "node": "E8FoBJk8XfHpdqxWqMVmwixmYQc14jqhzuRX26fKYWuV"
+   },
+   "events": [
+    "List",
+    "Work",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "Y3rUQhkpi9yQ1xyKimociGcMM89hb2byLKpSDW4aJUCoJyvB8qmv3xA7giR7DxAn1X81NhaNEVVdumznUXNkVY5",
+    "slot": 482678819,
+    "blockTime": 1797526229,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "2bXZMEP7XAvPPm2B9p428cgENuiSLtYCj5opUjnsAViz",
+   "jobAccountMatches": true,
+   "chainCid": "QmcfHQytBwmLWz8Lohcsc7U2KQc6WCYqY8nTFgQvkwbKdD",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 50618,
+    "jsonEqualsIndex": false
+   }
+  },
+  {
+   "address": "G2RkewnUnzoLBedA6EiceMN2KYyLnht3Pynqo3zo9dtS",
+   "verdictFromIndex": "EXIT_0",
+   "indexSays": {
+    "state": 2,
+    "status": "success",
+    "ipfsResult": "QmYHctezpVAzvQuwLifmSUTeDgbyyvYoNfS5x2kQmDceeQ",
+    "node": "t8mZV1GNCU9VvHsdpvEpsW9WEcaSBdPzLBiDza6YPmv"
+   },
+   "events": [
+    "List",
+    "Work",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "3aVr8BbGBLhVa2k67KLkrPAjmC7Dhpz46m4RhjDetf5VMUGSfdniKnjhiYSihYGugv5QnNm7qTMcYUSE2arJmYwZ",
+    "slot": 481962639,
+    "blockTime": 1797371433,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "G2RkewnUnzoLBedA6EiceMN2KYyLnht3Pynqo3zo9dtS",
+   "jobAccountMatches": true,
+   "chainCid": "QmYHctezpVAzvQuwLifmSUTeDgbyyvYoNfS5x2kQmDceeQ",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 42585,
+    "jsonEqualsIndex": false
+   }
+  },
+  {
+   "address": "2wCLdLqVLt2wwrs5uoWuK8n9VYFucKBK8NbpoFhwkutu",
+   "verdictFromIndex": "EXIT_0",
+   "indexSays": {
+    "state": 2,
+    "status": "success",
+    "ipfsResult": "QmV3vZFpEPKCn9BAFqRXiSRA8pRJoZfbCeGbib5ZnosMfG",
+    "node": "GQscZyMQj4dK9eijXrFeemgMgQ8L4uK13XARRZ7VXBQ2"
+   },
+   "events": [
+    "List",
+    "Work",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "5iSEdAbFCSvLMDLNVxRXBsGneff8h5K8bP3UYrxTg8QyRhg9r9Yy2XD7QPEibJYa5zT3uTwuPqH4CKMLyezSMwDb",
+    "slot": 481962585,
+    "blockTime": 1797371421,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "2wCLdLqVLt2wwrs5uoWuK8n9VYFucKBK8NbpoFhwkutu",
+   "jobAccountMatches": true,
+   "chainCid": "QmV3vZFpEPKCn9BAFqRXiSRA8pRJoZfbCeGbib5ZnosMfG",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 86024,
+    "jsonEqualsIndex": false
+   }
+  },
+  {
+   "address": "HkU54c1s28kzDLmFovVigoPuTYASjjNxRedeCRVKoLD5",
+   "verdictFromIndex": "BLANK",
+   "indexSays": {
+    "state": 2,
+    "status": "success",
+    "ipfsResult": "QmZivT9WGS9BWySSrmzsd494eHpkfmVThTrUNUASDPxb5y",
+    "node": "CMpv6kLTW8hNAycJF43sndaUzvJYbJLmq6cp6iJrMF4K"
+   },
+   "events": [
+    "Assign",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "4yH6fdSsjsoiPzyKgk4RwrpgtUTUQqAc7A38EiquckqAwMr1KPrkgWnWGuwfPswK3tv85nKNKzAp5LAqs7KLuc1B",
+    "slot": 481779542,
+    "blockTime": 1797331656,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "HkU54c1s28kzDLmFovVigoPuTYASjjNxRedeCRVKoLD5",
+   "jobAccountMatches": true,
+   "chainCid": "QmZivT9WGS9BWySSrmzsd494eHpkfmVThTrUNUASDPxb5y",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 96,
+    "jsonEqualsIndex": true
+   }
+  },
+  {
+   "address": "HxQTnFiFKmpA5erB8T3i5YkX8GEA4mcQXqQRt7ibioA",
+   "verdictFromIndex": "BLANK",
+   "indexSays": {
+    "state": 2,
+    "status": "success",
+    "ipfsResult": "QmTWCSPadHAiMUqjDyRkYAHmEPCoCQ8fMhEWvCTrL3msRT",
+    "node": "4mpKFwoi9wyTThKxCKEEdVbjSfXYc1a2LAKxosfaDMnS"
+   },
+   "events": [
+    "List",
+    "Work",
+    "Extend",
+    "Extend",
+    "Extend",
+    "Extend",
+    "Extend",
+    "Extend",
+    "End",
+    "Complete",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "4bJFGBEAsNxoyHK6uht9KmhTBg8cMy998dy8bJ9deLALy5XXHb8Y8pxZTgXFeKqukFDGq915jgLseFHHrhf2Q62r",
+    "slot": 482949447,
+    "blockTime": 1797585037,
+    "instruction": "complete",
+    "failed": null
+   },
+   "onChainJobAccount": "HxQTnFiFKmpA5erB8T3i5YkX8GEA4mcQXqQRt7ibioA",
+   "jobAccountMatches": true,
+   "chainCid": "QmTWCSPadHAiMUqjDyRkYAHmEPCoCQ8fMhEWvCTrL3msRT",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 98,
+    "jsonEqualsIndex": true
+   }
+  },
+  {
+   "address": "DVnSf7ZPbh4qGkQLLKXCGNugHX6urnNCeUfABGNZwrov",
+   "verdictFromIndex": "LOST",
+   "indexSays": {
+    "state": 2,
+    "status": "success",
+    "ipfsResult": "QmWzSDAkCJvoCGKWFYHgnb95Dox5ixbeZXvbbmJyrcTrLm",
+    "node": "5RzEfR5a5mDsXQ1RgvV5Z3Y5pHs8UCJ2LPfUMPKgN4bT"
+   },
+   "events": [
+    "List",
+    "Work",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "4aFXHqAJngnAY4jCgSArScHWXzK9MB5VH1rnnJdwjJebC3LUJVdYjkkzMkw25VGibbPGzHFWaaPjrNFDqvjBuLEi",
+    "slot": 481962645,
+    "blockTime": 1797371434,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "DVnSf7ZPbh4qGkQLLKXCGNugHX6urnNCeUfABGNZwrov",
+   "jobAccountMatches": true,
+   "chainCid": "QmWzSDAkCJvoCGKWFYHgnb95Dox5ixbeZXvbbmJyrcTrLm",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 144,
+    "jsonEqualsIndex": true
+   }
+  },
+  {
+   "address": "BgDQjeQwcVan7a27A1h5xj8Zy1RzojY6H67jEBuYc3jN",
+   "verdictFromIndex": "LOST",
+   "indexSays": {
+    "state": 2,
+    "status": "success",
+    "ipfsResult": "Qma2mqEp73B7V47rk4g8tww1ELqwFot4UVh1R7u4VDkFzw",
+    "node": "6t1cTkrePivKKCVFG3eAg9XQerzQiwdwkXYPoxQgvYio"
+   },
+   "events": [
+    "List",
+    "Work",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "3xTmLq3y264v2G7UHZD5XpYwrjsCJhfBi6cn6pzFG3SnLvdUZSznUjyhUbvzJQVsUMQQUNBunEF8Uyx8VEshsFZ4",
+    "slot": 481962608,
+    "blockTime": 1797371426,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "BgDQjeQwcVan7a27A1h5xj8Zy1RzojY6H67jEBuYc3jN",
+   "jobAccountMatches": true,
+   "chainCid": "Qma2mqEp73B7V47rk4g8tww1ELqwFot4UVh1R7u4VDkFzw",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 144,
+    "jsonEqualsIndex": true
+   }
+  },
+  {
+   "address": "BzFbfJi2z65NUKfRRfYCtKBe5bU9s2q9mT1cME2K1d6S",
+   "verdictFromIndex": "NONZERO",
+   "indexSays": {
+    "state": 2,
+    "status": "success",
+    "ipfsResult": "QmUnWcvrfVMh3yoeyerfkpbWwctidJzTNrYTwfXo2Lo3pb",
+    "node": "GYfPnoSCd6QTfEZdMHCPrteXAgQcnJymbVTMFdrgqxiA"
+   },
+   "events": [
+    "List",
+    "Work",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "3F7XgCe5qsLZoSDpdkaSbQ7oRPgnTUHn19wDUxdFLJR9X7fCqzRnWPrwhdEZvGwbmxVxuK9r6kueXorsD1UkmZck",
+    "slot": 481598018,
+    "blockTime": 1797292244,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "BzFbfJi2z65NUKfRRfYCtKBe5bU9s2q9mT1cME2K1d6S",
+   "jobAccountMatches": true,
+   "chainCid": "QmUnWcvrfVMh3yoeyerfkpbWwctidJzTNrYTwfXo2Lo3pb",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 150148,
+    "jsonEqualsIndex": false
+   }
+  },
+  {
+   "address": "7uyhpMF6DT4hJPFSL5DH2czyGgX2rjPLL9JWdAtEBdK2",
+   "verdictFromIndex": "NONZERO",
+   "indexSays": {
+    "state": 2,
+    "status": "success",
+    "ipfsResult": "QmeQctfAPuRyFW4A4maY8XRqm8S5BBtXNkuGpgrHuTqAhk",
+    "node": "8d2EFhvSkMHAdR3iULxK5AsLoT6RRJYqQZ8WXkw27gdk"
+   },
+   "events": [
+    "List",
+    "Work",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "4XFuKkUGxVhCYzjJJPFxvs3ALCW8fbd7CF4ihxQsZrXG7zAEVGJGUqhCBbWZ6s7HtwzRZ2zhz8a4xnCgVvMJRJzj",
+    "slot": 481564773,
+    "blockTime": 1797285028,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "7uyhpMF6DT4hJPFSL5DH2czyGgX2rjPLL9JWdAtEBdK2",
+   "jobAccountMatches": true,
+   "chainCid": "QmeQctfAPuRyFW4A4maY8XRqm8S5BBtXNkuGpgrHuTqAhk",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 79487,
+    "jsonEqualsIndex": false
+   }
+  },
+  {
+   "address": "JCG1zQNKevCdeq1ySFjj3uCLkqCLL6exXKZRkR6TtTkk",
+   "verdictFromIndex": "FAILED",
+   "indexSays": {
+    "state": 2,
+    "status": "failed",
+    "ipfsResult": "QmQjfQyzePCxq9hWQcQ7s67EKvTUCCTu4BPGP3NkRkn8pn",
+    "node": "9s8hiCghuozPEEKb54ZGjYLvqWVDTSf1yMx1qTkAAPa8"
+   },
+   "events": [
+    "List",
+    "Work",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "4PySxPCUmwJUZLvuuLjqVQaKh75usPdvQMjnxNV2p2BoGhU35XgoEEwX37RThk7kYT1R3TWfakCtnmrnchGAMhHt",
+    "slot": 482148096,
+    "blockTime": 1797411723,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "JCG1zQNKevCdeq1ySFjj3uCLkqCLL6exXKZRkR6TtTkk",
+   "jobAccountMatches": true,
+   "chainCid": "QmQjfQyzePCxq9hWQcQ7s67EKvTUCCTu4BPGP3NkRkn8pn",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 95,
+    "jsonEqualsIndex": true
+   }
+  },
+  {
+   "address": "5xpwb9Y4eYZunPT1Mwx28s9xJEFqt8uvaozwHT2ehVFh",
+   "verdictFromIndex": "FAILED",
+   "indexSays": {
+    "state": 2,
+    "status": "failed",
+    "ipfsResult": "QmZeU8SGnVjboV1tKwXcap3nc6fGyTKjXc64dN6L6uqzZq",
+    "node": "7Qm8JnTZRs7MbE1hXX3jAEvKfBwv421mRkszBsbfhihH"
+   },
+   "events": [
+    "Assign",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "1mTHmVZPHJMReNTpA9kJg3XmCjj7iufKcxuMD6eQumGZauVJz8re3Lsc4wGkJDnuxpV8Phej2jaFZ5zQqsRKAyA",
+    "slot": 482141017,
+    "blockTime": 1797410182,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "5xpwb9Y4eYZunPT1Mwx28s9xJEFqt8uvaozwHT2ehVFh",
+   "jobAccountMatches": true,
+   "chainCid": "QmZeU8SGnVjboV1tKwXcap3nc6fGyTKjXc64dN6L6uqzZq",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 95,
+    "jsonEqualsIndex": true
+   }
+  },
+  {
+   "address": "Fx85PMPJW2QYNNv2cpjEBexNGqL7aBWs3SdeJCLaCtxH",
+   "verdictFromIndex": "NO_RESULT",
+   "indexSays": {
+    "state": 2,
+    "status": null,
+    "ipfsResult": null,
+    "node": "FHEGYym9VHs6hctR1DyNVanGuLwaA8Ybj5w3UWEtRvjW"
+   },
+   "events": [
+    "List",
+    "Work",
+    "Extend",
+    "Extend",
+    "Extend",
+    "End"
+   ],
+   "finishTx": {
+    "signature": "4yttXY5fJmoTpeLecY515GMJSkVnvUH8NaE4TTAhceA2CnsSzKayC22PFBWdhHNUkTTs69N3fQXfjs6UTUnv4mPu",
+    "slot": 482803640,
+    "blockTime": 1797553287,
+    "instruction": "end",
+    "failed": null
+   },
+   "onChainJobAccount": "Fx85PMPJW2QYNNv2cpjEBexNGqL7aBWs3SdeJCLaCtxH",
+   "jobAccountMatches": true,
+   "chainCid": null,
+   "chainResultEmpty": true,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": true
+  },
+  {
+   "address": "9PaMDGcMzp9Mid3cCgZGWcWDva8agKAXP42HqpHmBx1R",
+   "verdictFromIndex": "UNCLEAR",
+   "indexSays": {
+    "state": 2,
+    "status": "running",
+    "ipfsResult": "QmX2xMwAG1xH7VuU2UoZPuQEdfyCmUf4sg2hdqUcnPhYje",
+    "node": "7JQXedoDcSrg8kiNSTavNahqjSvyeFrKE9YkAAMFsp3u"
+   },
+   "events": [
+    "List",
+    "Work",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "4zb6w1t6qegYtMGh5rKfvMvPQvQtGQuQt62yce362LdWfFUrPGAn7Ak67dpz7BR2SH2QqxAzF3nTfC8yHiHdG6Vd",
+    "slot": 482169342,
+    "blockTime": 1797416346,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "9PaMDGcMzp9Mid3cCgZGWcWDva8agKAXP42HqpHmBx1R",
+   "jobAccountMatches": true,
+   "chainCid": "QmX2xMwAG1xH7VuU2UoZPuQEdfyCmUf4sg2hdqUcnPhYje",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 87,
+    "jsonEqualsIndex": true
+   }
+  },
+  {
+   "address": "9UEpKmUSRMicRaLpqDs1wzBkHs2hV6JD6fJgp9bfNVmo",
+   "verdictFromIndex": "UNCLEAR",
+   "indexSays": {
+    "state": 2,
+    "status": "running",
+    "ipfsResult": "QmXGWWBxsJq5cx9m8TdEYsoVo9E63k4BpgxMdCmB9E5ZdD",
+    "node": "CWHvxDeq7YT5o7bopUmGdzTPkm35VXbsBxXtJXBb58eW"
+   },
+   "events": [
+    "List",
+    "Work",
+    "Finish",
+    "CleanAdmin"
+   ],
+   "finishTx": {
+    "signature": "3zXEFryH5yyHkysQ7GiS4xGHkLgW4V78mXZ4f1fpaowdo7NkUk1AJPyQ8ME13h8rDibtoweAxh5UAr65HvS2G5vv",
+    "slot": 481641107,
+    "blockTime": 1797301584,
+    "instruction": "finish",
+    "failed": null
+   },
+   "onChainJobAccount": "9UEpKmUSRMicRaLpqDs1wzBkHs2hV6JD6fJgp9bfNVmo",
+   "jobAccountMatches": true,
+   "chainCid": "QmXGWWBxsJq5cx9m8TdEYsoVo9E63k4BpgxMdCmB9E5ZdD",
+   "chainResultEmpty": false,
+   "cidMatchesIndex": true,
+   "jobAccountOpenNow": false,
+   "bytes": {
+    "gateway": "https://gateway.pinata.cloud",
+    "fetched": true,
+    "blocks": 1,
+    "hashMatches": true,
+    "size": 87,
+    "jsonEqualsIndex": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+4nfxSNr6 BLANK     complete cid=true bytes=true json=true open=false 
+5WFH9wnK LOST      finish cid=true bytes=true json=true open=false 
+2egD5B5q NONZERO   finish cid=true bytes=true json=false open=false 
+B9NrG31u NONZERO   finish cid=true bytes=true json=false open=false 
+DsPNtJSG NO_RESULT end cid=true bytes=- json=- open=true 
+CYr3r9e8 FAILED    finish cid=true bytes=true json=true open=false 
+2bXZMEP7 EXIT_0    finish cid=true bytes=true json=false open=false 
+G2RkewnU EXIT_0    finish cid=true bytes=true json=false open=false 
+2wCLdLqV EXIT_0    finish cid=true bytes=true json=false open=false 
+HkU54c1s BLANK     finish cid=true bytes=true json=true open=false 
+HxQTnFiF BLANK     complete cid=true bytes=true json=true open=false 
+DVnSf7ZP LOST      finish cid=true bytes=true json=true open=false 
+BgDQjeQw LOST      finish cid=true bytes=true json=true open=false 
+BzFbfJi2 NONZERO   finish cid=true bytes=true json=false open=false 
+7uyhpMF6 NONZERO   finish cid=true bytes=true json=false open=false 
+JCG1zQNK FAILED    finish cid=true bytes=true json=true open=false 
+5xpwb9Y4 FAILED    finish cid=true bytes=true json=true open=false 
+Fx85PMPJ NO_RESULT end cid=true bytes=- json=- open=true 
+9PaMDGcM UNCLEAR   finish cid=true bytes=true json=true open=false 
+9UEpKmUS UNCLEAR   finish cid=true bytes=true json=true open=false 
+
+Saved evidence/phase0/chain-and-bytes.json
