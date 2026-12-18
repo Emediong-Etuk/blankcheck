@@ -123,3 +123,8 @@ The cheapest priced market is `nvidia-3060-community`, at $0.0360 an hour includ
 - Worst case: hourly runs of 15 minutes → $0.216 a day, $6.48 per 30 days.
 
 Both fit well inside $70. The numbers assume billing per second of run time, which the first real job's cost will confirm (each job's real cost goes in the ledger). The tighter limits are not money. They are Nosana's 3,000 API calls a day (a 6-hourly scan of new jobs needs about 10 to 40 calls) and Turbo's 10 MiB lifetime per key.
+
+## Decisions (18 Dec, Greg)
+
+- **Credit-paid seals:** shown as information, labelled **"Signed by the key named in the job"**. The gate stays at 1 for these by default. An opt-in `--trust-named-key` flag lets whoever runs the gate accept them, and the output says the flag was used. The CLI makes a fresh key for each job, so the public key in the job definition can't link an owner's jobs together. Only the public key goes in the job; the secret key stays in the owner's reveal file.
+- **Arweave test:** no test receipt for someone else's job. The first upload will be a seal of one of our own jobs, after the credits arrive and after Greg says yes.
