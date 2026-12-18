@@ -1,14 +1,15 @@
 # Test report
 
-**Date:** 18 December 2026. **Commit:** `0644fda` and later. **Scope so far:** the core checker and the CLI. Sealing, the scanner and the website are not built yet, so they are not tested yet.
+**Date:** 18 December 2026. **Commit:** `0644fda` and later. **Scope so far:** the core checker, the CLI, and the website's Check and Network pages. Seal, Match and the scanner are not built yet, so they are not tested yet.
 
 ## Commands
 
 ```bash
-npm test                 # offline: 99 tests, no network
+npm test                 # offline: 113 tests, no network
 npm run coverage         # same, with coverage
 npm run test:live        # 8 checks against Nosana mainnet, Solana and IPFS
-npm run typecheck        # TypeScript strict, both packages and their tests
+npm run typecheck        # TypeScript strict: core, CLI and website
+npm run e2e              # website in Chromium, Firefox and WebKit at 360, 768 and 1440 px
 ```
 
 ## Counts
@@ -19,10 +20,15 @@ npm run typecheck        # TypeScript strict, both packages and their tests
 | `bytes.test.ts`: base58 against `@solana/kit`, CIDs, dag-pb, text cleaning, input parsing | 12 | pass |
 | `property.test.ts`: 20,000 random or broken records per property | 3 | pass |
 | `fixtures.test.ts`: 222 real jobs replayed offline, decoder against `@nosana/kit`, cut-short gate, 50 agent labels | 9 | pass |
-| `failure.test.ts`: outages, 429s, slow and half replies, wrong bytes, lying index, null transactions | 18 | pass |
+| `failure.test.ts`: outages, 429s, slow and half replies, wrong bytes, lying index, null transactions, progress hook | 19 | pass |
 | `ipfs.test.ts`: results split over many blocks | 4 | pass |
 | `cli.test.ts`: `--wait`, report safety, MCP tool | 14 | pass |
+| `apps/web/test/rpc-proxy.test.ts`: the site's Solana proxy refuses other methods, batches, URLs, big bodies and big replies, and never leaks its key | 13 | pass |
 | `mainnet.live.test.ts` (live, run separately) | 8 | pass, 18 Dec |
+
+**Website (Playwright):** 23 tests × 3 engines × 3 widths = 207 runs: **204 pass, 3 skipped** (WebKit doesn't tab to buttons by default, so the keyboard-tab test is skipped there; the tour's keyboard test still runs). They replay saved jobs offline, under the real Content Security Policy, and cover: the three examples, share links, explorer links with spaces, bad input (nothing fetched), Solana down (index only, gate 2), everything down, offline, a script hidden in a job record (not run), only allowed hosts contacted, no sideways scrolling, the tour (starts on `?tour=1`, runs a real check, keyboard, stays on screen, stays closed), the Network page's figures and switch, no account named, a broken snapshot, and "Check our count" re-judging 10 jobs. axe finds no serious or critical WCAG 2.2 AA issues on either page. CI runs all of this on every push.
+
+**Live in a browser, 18 Dec:** the three examples gave Clean exit, Nothing shown and Result lost, each checked against Solana and IPFS.
 
 **Coverage** (core, v8): `judge.ts`, `gate.ts` and `index-record.ts` have **100% of statements and branches**, as required. Across all core files: 93.9% of statements and 88.8% of branches. The lowest branch coverage is in `chain.ts` (59%: the paths for missing loaded addresses and malformed instruction data), `ipfs.ts` (81%) and `net.ts` (81%).
 
@@ -47,10 +53,19 @@ npm run typecheck        # TypeScript strict, both packages and their tests
 5. **A bogus transaction hint from the index** was ignored, but the checker then relied on the index. Fix: it now asks Solana for the job's own transactions first.
 6. Test-side problems, not product bugs: fast-check 5 has no default export, the replay helper refused unrecorded requests before tampering could run, and identical test chunks were stored once.
 
+## Website bugs the browser tests caught
+
+1. At 360 px the result grid grew to fit long transaction IDs and scrolled sideways (16 px). Fixed with `minmax(0, 1fr)` columns.
+2. Flipping the account switch in the first second let the opening count-up animation write 19.5% back over the new figure. Fixed: a new render cancels the animation.
+3. Vite inlined small font files as `data:` URLs, which the security policy blocks, so some fonts would have failed silently on the real site. Fixed: no asset inlining. Found only after the tests started applying the real policy.
+4. The hidden result area still showed an empty receipt on the home page (seen in screenshots, not by a test). Fixed.
+
 ## What still isn't covered
 
 - **No real result larger than one block has been seen** (the largest is 160,752 bytes). The multi-block path is tested only on synthetic data built the way IPFS builds it.
-- Seal, match, forgery tests, the scanner, the website, browser tests, accessibility, Lighthouse, the load test (10,000 jobs) and the privacy traffic test: these come with their phases.
+- Seal, Match, forgery tests, the scanner, the load test (10,000 jobs) and the privacy traffic test: these come with their phases.
+- Lighthouse has not been run yet; it needs the site on its real host.
+- The `/api/rpc` function has only been tested as code and through the dev server, not on the host yet.
 - The live tests are run by hand; CI and scheduled runs are not set up yet.
 - The CLI has not been tested on a clean machine from the README, or through `npx`. It isn't on npm yet.
 - Branch coverage below 100% in `chain.ts`, `ipfs.ts` and `net.ts` (see above).
