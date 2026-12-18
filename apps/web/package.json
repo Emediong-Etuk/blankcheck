@@ -1,0 +1,21 @@
+{
+  "name": "@blankcheck/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@blankcheck/core": "*"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@playwright/test": "1.66.1",
+    "vite": "8.4.4"
+  }
+}

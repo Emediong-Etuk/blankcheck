@@ -11,11 +11,15 @@
   },
   "scripts": {
     "build": "npm run build -w blankcheck",
-    "typecheck": "tsc -p packages/core/tsconfig.json && tsc -p packages/cli/tsconfig.json",
+    "typecheck": "tsc -p packages/core/tsconfig.json && tsc -p packages/cli/tsconfig.json && tsc -p apps/web/tsconfig.json --noEmit",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
     "check": "npm run build && node packages/cli/dist/cli.js",
-    "test:live": "vitest run --config vitest.live.config.ts"
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "build:web": "npm run build -w @blankcheck/web",
+    "dev:web": "npm run dev -w @blankcheck/web",
+    "e2e": "npm run e2e -w @blankcheck/web",
+    "snapshot": "tsx scripts/snapshot/from-scan.mts evidence/scans/scan-2026-12-18T12-05-34-240Z.json evidence/phase0/recheck-blank-10k.json apps/web/public/snapshot.json"
   },
   "devDependencies": {
     "@ardrive/turbo-sdk": "2.2.0",

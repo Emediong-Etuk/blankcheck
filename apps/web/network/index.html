@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network: what Nosana's public record shows · BlankCheck</title>
+  <meta name="description" content="How many completed Nosana jobs show a clean exit, from a saved scan of 10,000 jobs.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/" aria-label="BlankCheck home"><span class="brand-mark" aria-hidden="true"></span>BlankCheck</a>
+    <nav aria-label="Main">
+      <a href="/">Check</a>
+      <a href="/network/" aria-current="page">Network</a>
+    </nav>
+  </header>
+
+  <main id="main" class="network">
+    <h1>What the network's public record shows</h1>
+    <div id="dated" class="dated" role="note"><p>Loading the saved scan…</p></div>
+
+    <section class="headline" aria-labelledby="headline-label">
+      <p id="headline-label" class="headline-label">Jobs marked <q>success</q> with nothing behind them on the public record</p>
+      <p class="headline-num"><span id="headline-pct">–</span></p>
+      <p id="headline-sub" class="headline-sub"></p>
+    </section>
+
+    <fieldset class="switch" id="group-switch">
+      <legend>Accounts included</legend>
+      <label><input type="radio" name="group" value="all" checked><span>All accounts</span></label>
+      <label><input type="radio" name="group" value="withoutBiggest"><span>Without the biggest</span></label>
+      <label><input type="radio" name="group" value="withoutTwoBiggest"><span>Without the two biggest</span></label>
+    </fieldset>
+    <p id="group-note" class="fine"></p>
+
+    <section aria-labelledby="by-verdict">
+      <h2 id="by-verdict">Every completed job, by verdict</h2>
+      <p class="key"><span><span class="swatch shown" aria-hidden="true"></span>Blue: a clean exit is shown</span> <span><span class="swatch notshown" aria-hidden="true"></span>Orange: nothing that ran is shown</span> <span><span class="swatch other" aria-hidden="true"></span>Grey: something else is shown</span></p>
+      <table class="bars" id="bars">
+        <caption class="sr-only">Completed jobs by verdict</caption>
+        <thead><tr><th scope="col">Verdict</th><th scope="col">Jobs</th><th scope="col">Share</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="recount" aria-labelledby="recount-h">
+      <h2 id="recount-h">Check our count</h2>
+      <p>Pick 10 jobs at random from this scan and judge them again, here, in your browser. Any difference is shown.</p>
+      <button type="button" class="primary" id="recount-btn">Check 10 random jobs</button>
+      <p id="recount-status" class="help" role="status" aria-live="polite"></p>
+      <table class="recount-table" id="recount-table" hidden>
+        <caption class="sr-only">Re-checked jobs</caption>
+        <thead><tr><th scope="col">Job</th><th scope="col">The scan said</th><th scope="col">Your browser says</th><th scope="col">Same?</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="explain" aria-labelledby="read">
+      <h2 id="read">How to read this</h2>
+      <p>Accounts are never named or ranked. One account posted most jobs in this scan, so the switch shows the numbers without it, with the sample size always beside them. A blank result is not proof of anything wrong: private jobs look like this by design.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Open source, MIT. <a href="https://github.com/Emediong-Etuk/blankcheck">Code and evidence on GitHub</a>. Not affiliated with Nosana.</p>
+  </footer>
+  <script type="module" src="/src/network.ts"></script>
+</body>
+</html>

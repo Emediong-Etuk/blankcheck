@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlankCheck: did that Nosana job really finish?</title>
+  <meta name="description" content="Paste a Nosana job. See whether its public record shows a clean exit, checked against Solana and IPFS in your browser.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="/" aria-label="BlankCheck home"><span class="brand-mark" aria-hidden="true"></span>BlankCheck</a>
+    <nav aria-label="Main">
+      <a href="/" aria-current="page">Check</a>
+      <a href="/network/">Network</a>
+      <button type="button" class="ghost" id="tour-start">Show me around</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="h1">
+      <h1 id="h1">Did that job really finish?</h1>
+      <p class="lede">Nosana marks most jobs <q>success</q>. Paste one and see what its public record actually shows.</p>
+      <form id="check-form" class="check" novalidate>
+        <label for="job">Job address or Nosana link</label>
+        <div class="row">
+          <input id="job" name="job" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text"
+                 placeholder="e.g. 2bXZMEP7XAvPPm2B9p428cgENuiSLtYCj5opUjnsAViz" aria-describedby="job-help job-error" autofocus>
+          <button type="submit" class="primary" id="check-btn">Check</button>
+        </div>
+        <p id="job-help" class="help">No wallet, no sign-up. Everything is checked in your browser.</p>
+        <p id="job-error" class="error" role="alert" hidden></p>
+      </form>
+      <div class="examples" id="examples">
+        <span class="examples-label">Try one:</span>
+        <button type="button" class="chip" data-job="2bXZMEP7XAvPPm2B9p428cgENuiSLtYCj5opUjnsAViz"><span class="dot shown" aria-hidden="true"></span>A clean exit</button>
+        <button type="button" class="chip" data-job="4nfxSNr6NzMs8zHT6NpH5VGm8SednvF1CUPmkPh2CXZC"><span class="dot notshown" aria-hidden="true"></span>A blank result</button>
+        <button type="button" class="chip" data-job="5WFH9wnKuBV7LrwX3b52xPop8zYDQSTczpcGAL9mic6W"><span class="dot notshown" aria-hidden="true"></span>A lost result</button>
+      </div>
+    </section>
+
+    <section id="result" class="result" aria-label="Result" hidden>
+      <div class="receipt-col">
+        <div id="receipt" class="receipt" aria-hidden="true"></div>
+      </div>
+      <div class="panels" id="panels" tabindex="-1"></div>
+    </section>
+    <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+
+    <section class="explain" aria-labelledby="how">
+      <h2 id="how">How it checks</h2>
+      <ol class="steps">
+        <li><strong>Find the finish.</strong> It reads the job's finishing transaction on Solana, where the host records the result's <dfn>CID</dfn>: a fingerprint of the result file. Change one byte and the fingerprint changes.</li>
+        <li><strong>Fetch the result.</strong> It downloads that file from public IPFS gateways and hashes it in your browser, so a gateway can't swap it.</li>
+        <li><strong>Read the exit codes.</strong> An <dfn>exit code</dfn> is the number a program returns when it stops. 0 means it ended without an error. A clean job shows a 0 for every step.</li>
+      </ol>
+      <p class="fine">A blank result is not proof of anything wrong. Private jobs keep their output off the public record on purpose. BlankCheck only says what the record shows.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Open source, MIT. <a href="https://github.com/Emediong-Etuk/blankcheck">Code and evidence on GitHub</a>. Not affiliated with Nosana.</p>
+  </footer>
+  <script type="module" src="/src/check.ts"></script>
+</body>
+</html>
