@@ -1,0 +1,200 @@
+JOB 14SCdQwpVHtu6ieHVxjwP5VPChq13y14BtUDpM17qfao
+  chain: finish, result CID QmXgpijCE7AU7S5vw6r6LdkK5rXcaqQmvCctmgY7ZGEL7L, bytes true
+  result: status="success" ops=["success/0"] errors=null
+  timing: ran 3016s of 3600s
+JOB 2XVReCqXWsbLuaFGdpNL3Ue91MUREazASi6tXsCFheqx
+  chain: complete, result CID QmSuu7nqNv7PGnLrCXPsfAKJ2MemAKHnp3Uptt277Qf65z, bytes true
+  result: status="success" ops=["stopped/143"] errors=null
+  timing: ran 60s of 7200s
+JOB 2g6wyKw2wPpUJBp1fnhRbLfbhdNziskdj1YRb5BtDF47
+  chain: complete, result CID QmYY3zPchoJQJDyfYHrGrFzw6N9qk3NB3dVU3uSQpTV1xK, bytes true
+  result: status="success" ops=["stopped/143"] errors=null
+  timing: ran 60s of 7200s
+JOB 2tiF4RTfrMALkT2dNXpMan36sK1wk5eJDu3ioLP6Utkn
+  chain: finish, result CID QmRKZSkP5vFmNZLSrF6d9BdwPZjePwj89UwkPM84S8iZxN, bytes true
+  result: status="success" ops=["success/0"] errors=null
+  timing: ran 3028s of 3600s
+JOB 39oEe4YQ5PcMxrPSSc7zHk9x1oQnStUdDVt69GzCgymi
+  chain: finish, result CID QmUZegT93GV7q9pLUnXmx9To6xer2aH8FWSPHqET6qYJQ9, bytes true
+  result: status="success" ops=["success/137"] errors=null
+  timing: ran 3020s of 3600s
+JOB 3P8ny5Ys8sQCvcz39vgtQR7F27fECuQ9WAuL78HM8BWC
+  chain: complete, result CID QmYndyeWHCQxG9tZ5pquEeDdo4oGwtiVY9RX1dDvb1dNj7, bytes true
+  result: status="success" ops=[] errors=["Results were not collected before the timeout."]
+  timing: ran 199s of 7200s
+JOB 3isgKyD1kjcYdxkh4mV5TmbEM8ooHxgCA7djtRsAoyPC
+  chain: finish, result CID QmX2NNjJZcWkgossPi3YeVBtp4QBM1DHuhgFa4S7pNuVDd, bytes true
+  result: status="success" ops=[] errors=[]
+  timing: ran 477s of 7200s
+JOB 3nuiZUgUJbcsoGWHGYFXE6xAsdqaDw8vM9h7fgYtF36R
+  chain: complete, result CID QmS8xvy1RNtQnQ9U8UHFgVkNaQsLb4mPaLPyj3sxDayKMT, bytes true
+  result: status="success" ops=["stopped/143"] errors=null
+  timing: ran 60s of 7200s
+JOB 4At7W2uSbQigUuL9S3EkqY8AVC9MeWotsCVvubDvBikE
+  chain: finish, result CID QmRb27csbhwPyfwgBJManPUpM6giwWWyRbPgCwsKcNPyPd, bytes true
+  result: status="success" ops=["success/0"] errors=null
+  timing: ran 3014s of 3600s
+JOB 4fMpTMcYb6bpxwGLVjg9D3znPG31nQ2zNZva6N3Gkfbf
+  chain: finish, result CID QmQeJetwsg7caeVgeMenghdxukq7Vc5ENQLPNxJ1eovTV4, bytes true
+  result: status="failed" ops=[] errors=[]
+  timing: ran 62s of 3600s
+JOB 4rZNmMaZFxNnX3pkZ57yE2PJPbHwkZmiBwya9iN95ivg
+  chain: end, result CID none, bytes null
+  result: status=undefined ops=undefined errors=null
+  timing: ran 640s of 3600s
+JOB 59kFPkZvPwwbEwkWHZsjczx36p8EvffgTLYfb2ErD6A5
+  chain: finish, result CID QmeKLn5PEpHmu4doRHKCNou9QWK2c1ECJxZWFnipitjxZQ, bytes true
+  result: status="success" ops=["success/0"] errors=null
+  timing: ran 1056s of 3600s
+JOB 5NKFFnUuhEMVYwMoqCwP2c8xHswkYqWKN95j17L3wx2e
+  chain: finish, result CID QmQaG9hEpvELphcaaaykbebdVjQcUvCAxXjuuRXA8ThGPm, bytes true
+  result: status="success" ops=["success/0"] errors=null
+  timing: ran 3011s of 3600s
+JOB 5WFH9wnKuBV7LrwX3b52xPop8zYDQSTczpcGAL9mic6W
+  chain: finish, result CID QmTWr7BfTiKEAw7JrhC1E2KzaoRCehxFrrDSohZS4JyPFV, bytes true
+  result: status="success" ops=[] errors=["Failed to publish the job result: fetch failed"]
+  timing: ran 3019s of 3000s
+JOB 5s6CdGaKfDoQE1Fbqqt2QpiUTuQ4BEtHo4sS8VnHerGT
+  chain: finish, result CID QmeXGTURYAiNGucBD41XTW8CNDXM9sG7PuZ2c2NeZ8hHWy, bytes true
+  result: status="success" ops=[] errors=["Failed to publish the job result: fetch failed"]
+  timing: ran 3031s of 3600s
+JOB 6YYaKEUqLhvqkhLAFtXeAEQ3bUygEgx9i3VYAo9u6c1H
+  chain: finish, result CID QmTtchCZWChWsi6fPBAffvFaWnqbYJiuiaFbWMm2YrQnhV, bytes true
+  result: status="success" ops=["success/137"] errors=null
+  timing: ran 3041s of 3600s
+JOB 6qmciJr2cNEA3y4HvkotZnCc5NN9J5JFwiafR5mLfK6F
+  chain: complete, result CID QmfDUZ6jGxpvQFLx3bmMzWCzhjFekGTjheZtz7xbnnEXu5, bytes true
+  result: status="success" ops=[] errors=[{}]
+  timing: ran 432387s of 463200s
+JOB 78yVAzR3GWsfHAhwGnrB5hkK5uV9dEtNEsNFmK9WsWD3
+  chain: end, result CID none, bytes null
+  result: status=undefined ops=undefined errors=null
+  timing: ran 258003s of 259200s
+JOB 7GfBqKhfvrdrJeTQPKdfBKaPexLxWEDN9hRVno1oJBqQ
+  chain: finish, result CID Qmf8HBqYxaC6Fyx9zekd86zBEv5nofa2SdZ1yzgy7TjMFC, bytes true
+  result: status="success" ops=[] errors=[]
+  timing: ran 158s of 4500s
+JOB 7zxLUgEQvFmEvfmPn4y1ELDHuJTNwi6nVRPKmUxnBvRz
+  chain: finish, result CID QmaohSgoDh6Hn3yTHAhngVjpZADpXC3ncwG1rPNjwdKeNc, bytes true
+  result: status="success" ops=["success/0"] errors=null
+  timing: ran 3016s of 3600s
+JOB 8DMo4nTnifWbZBSprEYVxukjvBHb5JZjjCwZYvmjy2W3
+  chain: complete, result CID QmS8Xn8k8bVQG62BfgyhHeADeCg8P1sM9Dn61JUc77n7Rw, bytes true
+  result: status="success" ops=[] errors=["Failed to post results to https://deployment-manager.k8s.prd.nos.ci/deployments/jobs/8DMo4nTnifWbZBSprEYVxukjvBHb5JZjjCwZYvmjy2W3/results."]
+  timing: ran 10191s of 43200s
+JOB 8XsMoxwXtFmy2tvseg8LwkQRpvhicaQ6vNFTsjv5Ppns
+  chain: finish, result CID QmUBYJyfU8dzAeYB84Qo59CebHu8ekJ39PRap1y4TPuhJX, bytes true
+  result: status="success" ops=["success/0"] errors=null
+  timing: ran 3027s of 3600s
+JOB 8cMJ6GQDCvT6n3cFKCD8qD4V8BZCyDhZGGaEj34FH5YP
+  chain: finish, result CID QmUkfJd49bBFNS17AKAyAH42zDzipRporDPSEz4Ynf2wZ6, bytes true
+  result: status="success" ops=["success/0"] errors=null
+  timing: ran 3012s of 3600s
+JOB 8rKhM4fuiSox3JGJga9xvzNbkrJyrTFRJiTcQy2JKU4V
+  chain: finish, result CID QmPMxg5wY5K9rR28Y9aq88eRmwTuf9ChwxxYESzhK5ta3Y, bytes true
+  result: status="success" ops=[] errors=["Results were not collected before the timeout."]
+  timing: ran 3377s of 6300s
+JOB 9HRuikqgCkKx1xJePZFEuT8wezMNP1oWZXTyFsZ7Ftqp
+  chain: finish, result CID QmWsDbDquUnEcW8jcHcwz23w3XGrMCBJLhn3WFb5wqfyVt, bytes true
+  result: status="success" ops=["success/0"] errors=null
+  timing: ran 3014s of 3600s
+JOB 9dsVSnihPhkcJHr2w1o7xtNf8T1aJ75Ga8hBEGJvX21L
+  chain: finish, result CID QmVcsF6y1jiNAE5DtryifDpuh955kt183m2BRuJSuvri9B, bytes true
+  result: status="success" ops=[] errors=[]
+  timing: ran 546s of 7200s
+JOB 9hANrQ717YWcu6sGFdRgReUHZnhzoW5ed2wSXRudj1M4
+  chain: complete, result CID Qmf5qTdp57mpRS3XGrTW7VphDXmpnXjAzRhUngrnmNMVzE, bytes true
+  result: status="success" ops=[] errors=[]
+  timing: ran 38s of 32400s
+JOB 9nBeUfWN6YqW3rtQmmu8cpnpXJzc2a4G2yVRfnrS9hkW
+  chain: finish, result CID QmdbcXHA6Vy7dy6aQFyFhLwZZ64BrH86x8t9PPpYsicF7H, bytes true
+  result: status="success" ops=["success/0"] errors=null
+  timing: ran 3022s of 3600s
+JOB AWw7Wss1VW1p9KJZAoK8gva1Bt5JuUzTboHM9SZwnixW
+  chain: finish, result CID QmSiDtyaLvdtELLrzfyaWxf3Y3U5yMRXQbt2wLz5AN3Vgn, bytes true
+  result: status="success" ops=["success/143"] errors=null
+  timing: ran 7205s of 7200s
+JOB B9NrG31ua1cV3S243N9ffjkng4KDbpTR6mijq8iuKaH9
+  chain: finish, result CID QmcPN9shaDkDkyJfpn3bpJE87p4gkFKYPAFsGXZtqQ3T9r, bytes true
+  result: status="success" ops=["success/137"] errors=null
+  timing: ran 3024s of 3600s
+JOB BSDYm6hZS9aQdqvg8YFwhy2ydz7yfzFUdsLuEB3VRrgy
+  chain: complete, result CID QmdCxQUUCzxzRw795VU8kziqhzmku3ot8NWxMaVJ6KE6uj, bytes true
+  result: status="success" ops=[] errors=[]
+  timing: ran 237s of 3000s
+JOB Bi9x8u8kNxX1sJGZ8LyEMufCWEq1176tujkh14uJKK6U
+  chain: finish, result CID QmSSwBVtVeDATJDojwpdS8iiu5wX7BeW3RwXa8F3j8DASC, bytes true
+  result: status="success" ops=["success/0"] errors=null
+  timing: ran 3012s of 3600s
+JOB BzFbfJi2z65NUKfRRfYCtKBe5bU9s2q9mT1cME2K1d6S
+  chain: finish, result CID QmUnWcvrfVMh3yoeyerfkpbWwctidJzTNrYTwfXo2Lo3pb, bytes true
+  result: status="success" ops=["success/143"] errors=null
+  timing: ran 7204s of 7200s
+JOB CNeHUtkB5A9yfr8hWAyhDHoRFccK5LJ42WvpUgaySBtY
+  chain: finish, result CID Qmewknj5HHNSvbbjBtZnkebigU6J6gE1xqo8hFHG2uAHhq, bytes true
+  result: status="success" ops=["success/143"] errors=null
+  timing: ran 7205s of 7200s
+JOB CYr3r9e8GDq6WLC1teYBYUDb7iWuuHbibCZqjKZJUQVt
+  chain: finish, result CID QmQSXKUx9cXqZ5G1VaPkKvKWxUPexdj8ks1uygzstjbnuv, bytes true
+  result: status="failed" ops=[] errors=[]
+  timing: ran 46s of 43200s
+JOB CpPRAgxpZQ514CfUZJ8hJKzJqtm253FKqKVQiW5rP2ig
+  chain: finish, result CID QmPahQBBiX65iFed1aVyWSrmm9R3v1WEkjBDsLeADiKa9r, bytes true
+  result: status="running" ops=[] errors=[]
+  timing: ran 18029s of 3600s
+JOB DCR4eLLwgzjUE9Fo7wp3u3rAhM2D95P2sYGL9KZPYNbf
+  chain: finish, result CID QmQjACXZrM1g9BAVSCtg8KZyQzn8mgKknogedLxUAcomRa, bytes true
+  result: status="success" ops=["success/0"] errors=null
+  timing: ran 3026s of 3600s
+JOB DJKkYnMNhXNDMmJQs6nUq8pY4Kh2QEtbRZtqN3n9iWEh
+  chain: finish, result CID QmUcoz8aCDSuTVFtxXk2AzHJE3YfurPbx1qwe8wDfVqhoD, bytes true
+  result: status="success" ops=[] errors=[]
+  timing: ran 176s of 3000s
+JOB DevjwrML3PdSHktQ2b4v8eca89ttm9gtN5CBeZu9GicU
+  chain: complete, result CID QmbbEErax1yXYaka417M3EXezScwpZLLdswreUef3rQwmM, bytes true
+  result: status="success" ops=["stopped/0"] errors=null
+  timing: ran 1343s of 3600s
+JOB DrPVLnxQD4ETZjvq1MSadfVzATswBUYtbKLUD3L6gPwt
+  chain: finish, result CID QmNiRxA2zGvxc6hqWSFbNYSMrvY92pBw97gkrEyiELddCY, bytes true
+  result: status="success" ops=["success/0"] errors=null
+  timing: ran 3018s of 3600s
+JOB EFsjaq7B6yjRVzs8D9LFYjiVruoy6RX9BeUYkfYynuVt
+  chain: complete, result CID QmSocNHhgcxkaAbz5uDq6CbfLysX6xjSjviHXdiXnvL5y4, bytes true
+  result: status="success" ops=[] errors=["Failed to publish the job result: fetch failed"]
+  timing: ran 2055s of 4500s
+JOB Et6cTToBn27eJ6SwS8W6WVo545cLWSWwawFcLK3GkfYF
+  chain: finish, result CID QmXupuy8UCVrKWbX2k8BDKcxJSUMtVeYxD9QgKLWqDjfwV, bytes true
+  result: status="success" ops=["success/0"] errors=null
+  timing: ran 3012s of 3600s
+JOB FHet5NBNVDgi4Ma3QUyRwbSBwNKh69Z6PrpkqHRrBdww
+  chain: finish, result CID QmRTgvZdFhUdQAmRTjY67WcQdEMFAWQULq5GZmv1xGawLy, bytes true
+  result: status="success" ops=["success/137"] errors=null
+  timing: ran 3039s of 3600s
+JOB Fpo9bdjPQHoNYbv2awYuwCTMNX2rBM1PFiJ3rz8cFTmJ
+  chain: finish, result CID QmZRe4u5b41fzB497o5HQxpgzm2fRPyY51N3W8r422m5Ud, bytes true
+  result: status="success" ops=["success/0"] errors=null
+  timing: ran 3019s of 3600s
+JOB G1TRUTVv5qfqNucDxTH3YP5TVhfK5vWpZPJ7U3C1WBL2
+  chain: finish, result CID QmVAesXNZQ26ZKqAMWLLVNGWXgXKR8AnWUWLdbb4NsxuNe, bytes true
+  result: status="failed" ops=[] errors=["Failed to publish the job result: fetch failed"]
+  timing: ran 44s of 43200s
+JOB G88odbJT8aYqcWc6LW66v4PN4ZmnKf3h482JKEJZkRaK
+  chain: finish, result CID QmXpjdJvD4kiy4dZ82xcrvi4afUaYoeQ7jdiCCVJLnu1Ah, bytes true
+  result: status="success" ops=[] errors=["Failed to publish the job result: fetch failed"]
+  timing: ran 3025s of 3000s
+JOB GMMQys6pJC6vrB7TerAbrSAccvKAYRXbQ1qALQzZVmdo
+  chain: end, result CID none, bytes null
+  result: status=undefined ops=undefined errors=null
+  timing: ran 61549s of 85200s
+JOB GYFwJvPfEWGnFLP7dWUpChaM1993yks87w7m4sWrFgKh
+  chain: end, result CID none, bytes null
+  result: status=undefined ops=undefined errors=null
+  timing: ran 8141s of 43200s
+JOB Ghp1QYRkAGeB3RZ4eNwC6owZec8LyAvkTfBGgL4v6Ug
+  chain: finish, result CID QmQyT7nxbZy2VqBo1BVCFq3LmPMUAhre1FKj7sUcDTnxZZ, bytes true
+  result: status="" ops=[] errors=[]
+  timing: ran 19685s of 3600s
+JOB Gzn8wFbPjUwDTSKPj3Jg3uycwtgWmJsCp6U1eq2fFhcJ
+  chain: finish, result CID QmQh6pdCJ5Ut5JYy4zV4YLsUeEhhCq4Hv8zkL2TsyQqNDG, bytes true
+  result: status="success" ops=[] errors=["Failed to publish the job result: fetch failed"]
+  timing: ran 3027s of 3600s
