@@ -61,6 +61,8 @@ export function judge(ev: Evidence): Verdict {
   const ops: Op[] = r && Array.isArray(r.opStates) ? (r.opStates as unknown[]).map((o) => (isObj(o) ? o : {})) : [];
   const exitCodes = ops.map((o) => (typeof o.exitCode === 'number' && Number.isInteger(o.exitCode) ? o.exitCode : null));
   const errors = r && Array.isArray(r.errors) ? (r.errors as unknown[]).map((e) => cleanText(e)) : [];
+  // Decide on the raw text; clean only for display. A status padded with hidden characters is not "success".
+  const rawStatus = r && typeof r.status === 'string' ? r.status.toLowerCase() : null;
   const claimedStatus = r && typeof r.status === 'string' ? cleanText(r.status, 60).toLowerCase() : null;
   const stopReason = deriveStopReason(ops, exitCodes, ev.timing);
   const notes: string[] = [];
@@ -82,8 +84,8 @@ export function judge(ev: Evidence): Verdict {
   if (ev.bytes === 'not-checked' && ev.source !== 'index') return v('UNCLEAR');
   if (!r) return v(ev.result === undefined ? 'UNREADABLE' : 'UNCLEAR');
 
-  if (claimedStatus !== null && FAILED_STATUSES.has(claimedStatus)) return v('FAILED');
-  if (claimedStatus !== 'success') return v('UNCLEAR');
+  if (rawStatus !== null && FAILED_STATUSES.has(rawStatus)) return v('FAILED');
+  if (rawStatus !== 'success') return v('UNCLEAR');
 
   if (ops.length === 0) {
     const raw = Array.isArray(r.errors) ? (r.errors as unknown[]).filter((e): e is string => typeof e === 'string') : [];
