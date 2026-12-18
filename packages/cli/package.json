@@ -1,0 +1,49 @@
+{
+  "name": "blankcheck",
+  "version": "0.1.0",
+  "description": "Check what a finished Nosana job's public record really shows. Gate CI and AI agents on it.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "blankcheck": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Emediong-Etuk/blankcheck.git",
+    "directory": "packages/cli"
+  },
+  "keywords": [
+    "nosana",
+    "gpu",
+    "verification",
+    "mcp",
+    "solana",
+    "ipfs"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@blankcheck/core": "0.1.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  }
+}
