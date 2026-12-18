@@ -20,7 +20,9 @@ export class SourceError extends Error {
 }
 
 const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
-const hostOf = (url: string) => { try { return new URL(url).host; } catch { return 'source'; } };
+const hostOf = (url: string) => {
+  try { return new URL(url, (globalThis as { location?: { href: string } }).location?.href).host; } catch { return 'source'; }
+};
 
 export async function fetchBytes(url: string, init: RequestInit = {}, opts: NetOptions = {}): Promise<{ status: number; headers: Headers; body: Uint8Array }> {
   const doFetch = opts.fetch ?? ((u: string, i?: RequestInit) => globalThis.fetch(u, i));

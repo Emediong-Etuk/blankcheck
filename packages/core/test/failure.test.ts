@@ -198,4 +198,12 @@ describe('failure handling', () => {
     expect(r.verdict.code).toBe('NOT_FOUND');
     expect(gate(r.verdict).exit).toBe(2);
   });
+
+  it('onStep reports each step in order, and a throwing callback cannot break the check', async () => {
+    const fx = loadFixtures().find((f) => f.report.verdict.code === 'EXIT_0')!;
+    const steps: string[] = [];
+    const r = await checkJob(fx.address, { fetch: replayFetch(fx), now: () => fx.report.checkedAt, retries: 0, onStep: (s) => { steps.push(s); throw new Error('ui bug'); } });
+    expect(steps).toEqual(['index', 'chain', 'bytes']);
+    expect(r.verdict.code).toBe('EXIT_0');
+  });
 });

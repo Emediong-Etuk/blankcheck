@@ -13,6 +13,8 @@ export interface CheckOptions extends NetOptions {
   rpc?: string;
   gateways?: string[];
   fileGateways?: string[];
+  /** Told when each step starts, so a page can show progress. Never given data. */
+  onStep?: (step: 'index' | 'chain' | 'bytes') => void;
   /** Clock, in seconds. Injected so tests are repeatable. */
   now?: () => number;
 }
@@ -77,7 +79,9 @@ export async function checkJob(input: string, opts: CheckOptions = {}): Promise<
   const outages: string[] = [];
   const notes: string[] = [];
 
+  const step = (s: 'index' | 'chain' | 'bytes') => { try { opts.onStep?.(s); } catch { /* a UI callback must never break a check */ } };
   // 1. Nosana's index: a hint and a comparison, never the source of a pass.
+  step('index');
   // Both index reads at once.
   let record: IndexJob | null = null;
   let events: IndexEvent[] | null = null;
@@ -94,6 +98,7 @@ export async function checkJob(input: string, opts: CheckOptions = {}): Promise<
   const indexVerdict = indexAnswered ? judge(fromIndexRecord(record)) : null;
 
   // 2. Solana: find the outcome transaction.
+  step('chain');
   let outcomes: Outcome[] = [];
   let chainOk = true;
   let chainActivity = false;
@@ -158,6 +163,7 @@ export async function checkJob(input: string, opts: CheckOptions = {}): Promise<
         notes.push(`The job ended ${since} seconds ago. Some jobs get their result a little later, so this may still change.`);
       }
     } else {
+      step('bytes');
       const got = await fetchResult(proof.resultCid, { gateways, ...(opts.fileGateways ? { fileGateways: opts.fileGateways } : {}), net });
       notes.push(...got.notes);
       if (got.status === 'ok') {
