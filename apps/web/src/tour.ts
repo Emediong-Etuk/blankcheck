@@ -36,14 +36,15 @@ export function initTour(check: (job: string, o?: { scroll?: boolean }) => Promi
     const pad = 8;
     // Keep the spotlight inside the page too, so it never makes the page scroll sideways.
     const sl = Math.max(0, r.left - pad), sr = Math.min(vw, r.right + pad);
-    spot.style.top = `${r.top + sy - pad}px`; spot.style.left = `${sl + sx}px`;
+    // Moved with transform, not top/left: a transform glide is not a layout shift (CLS).
+    spot.style.transform = `translate(${sl + sx}px, ${r.top + sy - pad}px)`;
     spot.style.width = `${Math.max(0, sr - sl)}px`; spot.style.height = `${Math.min(r.height, vh - 40) + pad * 2}px`;
     const cw = card.offsetWidth, ch = card.offsetHeight;
     let top = r.bottom + 16;
     if (top + ch > vh - 8) top = Math.max(8, r.top - ch - 16);
     if (top < 8 || vw < 560) top = vh - ch - 12;
     const left = Math.max(8, Math.min(r.left, vw - cw - 8));
-    card.style.top = `${top + sy}px`; card.style.left = `${left + sx}px`;
+    card.style.transform = `translate(${left + sx}px, ${top + sy}px)`;
   };
 
   async function show(n: number) {

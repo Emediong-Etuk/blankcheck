@@ -45,6 +45,24 @@ test.describe('1. the tour never makes the page scroll sideways', () => {
   });
 });
 
+test('1. the tour card glides without layout shift', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Layout-shift timing is a Chromium API');
+  await replay(page);
+  await page.addInitScript(() => {
+    const w = window as unknown as { __cls: number };
+    w.__cls = 0;
+    new PerformanceObserver((l) => { for (const e of l.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) w.__cls += e.value; })
+      .observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto('/?tour=1');
+  const next = page.getByRole('dialog').locator('[data-act=next]');
+  for (let i = 0; i < 4; i++) { await expect(next).toBeEnabled(); await next.click(); }
+  await expect(next).toHaveText('Open the Network page');
+  await page.waitForTimeout(1000);
+  // Clicks count as recent input, so this is mostly the glide after the first placement.
+  expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBeLessThan(0.1);
+});
+
 test('2. the fonts loading do not move the page (layout shift under 0.1)', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium', 'Layout-shift timing is a Chromium API');
   const warnings: string[] = [];
