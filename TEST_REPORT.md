@@ -80,9 +80,13 @@ After the fixes (after commit 4c2b75e):
 |---|---|---|---|---|---|
 | Mobile, 22 Dec 2026 15:06 | 100 | 100 | 100 | 100 | 0 |
 | Desktop, 22 Dec 2026 15:08 | 100 | 100 | 100 | 100 | 0 |
-| Desktop, 22 Dec 2026 15:06 | 97 | not recorded | not recorded | not recorded | 0.115 |
+| Desktop, 22 Dec 2026 15:06 | 97 | 100 | 100 | 100 | 0.115 |
+| Desktop, 22 Dec 2026 18:09 | 100 | 100 | 100 | 100 | 0 |
+| Mobile, 22 Dec 2026 18:09 | 99 | 100 | 100 | 100 | 0.07 |
 
 The 97 run: "How it checks" moved. Lighthouse blamed the Inter font, but the cause was the demo receipt: until the script runs it is empty, so when the script arrived after first paint the receipt printed and pushed the section down about 300 px (reproduced at 1350×940 with the script delayed: shift 0.089). Fixed in the third review below.
+
+The 18:09 runs are after that fix (commit cca6e38). Mobile's 0.07 is `p.lede` rewrapping when Inter arrives: the size-matched fallback keeps text the same size on average, but one line can still break differently. It is under 0.1, so it is left as is.
 
 Before the fixes (18 Dec 2026, 22:47 UTC):
 
