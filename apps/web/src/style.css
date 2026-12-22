@@ -65,6 +65,10 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem) 4rem
 .hero-main { max-width: 760px; min-width: 0; }
 .hero-demo { width: 100%; max-width: 340px; justify-self: center; }
 .hero-demo .receipt { font-size: .78rem; }
+/* Reserve the printed demo's height before the script runs. Without it the hero is short until
+   the receipt prints, then "How it checks" jumps ~300 px (a layout shift when the script is slow).
+   45.7em = the printed receipt, measured; e2e/review3.spec.ts fails if it ever grows past this. */
+#demo-receipt { min-height: 45.7em; }
 .hero-demo .blank-strip { height: 150px; }
 .demo-cap { text-align: center; margin-top: 1.2rem; }
 @media (min-width: 1000px) { .hero { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: 3rem; } .hero-demo { justify-self: end; margin-top: .5rem; } }

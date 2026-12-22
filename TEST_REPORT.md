@@ -72,16 +72,33 @@ npm run e2e              # website in Chromium, Firefox and WebKit at 360, 768 a
 | 6 | Console errors and warnings during a check | Four sources: our `Permissions-Policy` named an obsolete feature (Chrome warning); `trustless-gateway.link` often answers 525, and browsers log every failed third-party response; Safari warns about COOP without COEP; Firefox logged an error for cross-document view transitions on every link click, and warned that the tour used scroll-linked positioning | Removed `interest-cohort`; the site races Pinata, Filebase and Nosana's file gateway (the CLI keeps trustless as a fallback); removed COOP (no windows or popups to protect); replaced view transitions with a CSS fade-in; the tour card and spotlight are now placed on the page, not re-placed on every scroll. Cancelled requests to losing gateways are deliberate and are not console messages | `e2e/review.spec.ts` 6: no console errors or warnings across three checks, a click to the Network page and a scrolled tour, with all the real page headers applied, in all three engines |
 | 7 | Live links not at the top of the README | — | Live site and `?tour=1` links are the README's first lines | `apps/web/test/docs.test.ts` |
 
-## PageSpeed Insights (live site, 22 Dec 2026)
+## PageSpeed Insights (live site, measured by Greg)
 
-Measured by Greg on PageSpeed Insights, before the font fix below.
+After the fixes (after commit 4c2b75e):
+
+| Run (UTC) | Performance | Accessibility | Best practices | SEO | CLS |
+|---|---|---|---|---|---|
+| Mobile, 22 Dec 2026 15:06 | 100 | 100 | 100 | 100 | 0 |
+| Desktop, 22 Dec 2026 15:08 | 100 | 100 | 100 | 100 | 0 |
+| Desktop, 22 Dec 2026 15:06 | 97 | not recorded | not recorded | not recorded | 0.115 |
+
+The 97 run: "How it checks" moved. Lighthouse blamed the Inter font, but the cause was the demo receipt: until the script runs it is empty, so when the script arrived after first paint the receipt printed and pushed the section down about 300 px (reproduced at 1350×940 with the script delayed: shift 0.089). Fixed in the third review below.
+
+Before the fixes (18 Dec 2026, 22:47 UTC):
 
 | | Performance | Accessibility | Best practices | SEO |
 |---|---|---|---|---|
 | Desktop | 100 | 100 | 100 | 100 |
 | Mobile | 90 | 100 | 100 | 100 |
 
-Mobile lost points to layout shift (CLS 0.212): the job form moved when Inter and JetBrains Mono loaded. Fixed below; the earlier local Lighthouse run of accessibility, best practices and SEO is in [`evidence/site/lighthouse-2026-12-18.txt`](evidence/site/lighthouse-2026-12-18.txt).
+Mobile lost points to layout shift (CLS 0.212): the job form moved when Inter and JetBrains Mono loaded. Fixed in the second review below. The earlier local Lighthouse run of accessibility, best practices and SEO is in [`evidence/site/lighthouse-2026-12-18.txt`](evidence/site/lighthouse-2026-12-18.txt).
+
+## Third live-site review, 22 Dec
+
+| # | Problem | Fix | Test |
+|---|---|---|---|
+| 1 | `?tour=1` did nothing if the tour had been finished before in that browser | An explicit `?tour=1` always starts it; the stored "tour done" key is gone (nothing is stored now). Closing the tour still removes `?tour=1` from the URL, so a reload stays closed | `e2e/review3.spec.ts`: finish the tour, open `?tour=1` again, it starts at step 1; skip, reload, it stays closed |
+| 2 | Desktop layout shift 0.115 in one PageSpeed run | `#demo-receipt` reserves its printed height (45.7em, 570 px in all three engines) before the script runs | `e2e/review3.spec.ts`: with the script held back, "How it checks" keeps its layout position, and the printed receipt still fits the reserved height |
 
 ## Second live-site review, 22 Dec: two fixes, a test each
 

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { replay } from './replay.js';
 
-test('?tour=1 starts the tour, it runs a real check, and it stays closed', async ({ page }) => {
+test('?tour=1 starts the tour, it runs a real check, and closing it cleans the URL', async ({ page }) => {
   await replay(page);
   await page.goto('/?tour=1');
   const card = page.getByRole('dialog');
@@ -17,7 +17,10 @@ test('?tour=1 starts the tour, it runs a real check, and it stays closed', async
   await expect(card.locator('h2')).toHaveText('Check the proof yourself');
   await page.keyboard.press('Escape');
   await expect(card).toBeHidden();
-  await page.goto('/?tour=1');
+  // The URL no longer asks for the tour, so a reload stays closed. (An explicit ?tour=1 always
+  // starts it again: e2e/review3.spec.ts.)
+  await expect(page).not.toHaveURL(/tour=1/);
+  await page.reload();
   await page.waitForTimeout(500);
   await expect(page.getByRole('dialog')).toBeHidden();
 });

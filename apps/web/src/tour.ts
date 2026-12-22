@@ -1,7 +1,6 @@
 import type { CheckReport } from '@blankcheck/core';
 import { h, reducedMotion } from './common.js';
 
-const DONE_KEY = 'blankcheck-tour-done';
 const BLANK_EXAMPLE = '4nfxSNr6NzMs8zHT6NpH5VGm8SednvF1CUPmkPh2CXZC';
 
 interface Step { target: string; title: string; text: string; before?: () => Promise<unknown> }
@@ -79,7 +78,6 @@ export function initTour(check: (job: string, o?: { scroll?: boolean }) => Promi
 
   function close() {
     spot?.remove(); card?.remove(); spot = null; card = null;
-    try { localStorage.setItem(DONE_KEY, '1'); } catch { /* private mode */ }
     removeEventListener('resize', place);
     document.removeEventListener('keydown', onKey, true);
     const u = new URL(location.href); if (u.searchParams.has('tour')) { u.searchParams.delete('tour'); history.replaceState(null, '', u); }
@@ -124,7 +122,7 @@ export function initTour(check: (job: string, o?: { scroll?: boolean }) => Promi
   }
 
   document.getElementById('tour-start')?.addEventListener('click', start);
-  let done = false;
-  try { done = localStorage.getItem(DONE_KEY) === '1'; } catch { /* private mode */ }
-  if (new URLSearchParams(location.search).get('tour') === '1' && !done) start();
+  // An explicit ?tour=1 always starts the tour, even after it was finished before in this browser
+  // (the README and the demo video link it). close() removes it from the URL, so a reload won't reopen it.
+  if (new URLSearchParams(location.search).get('tour') === '1') start();
 }
