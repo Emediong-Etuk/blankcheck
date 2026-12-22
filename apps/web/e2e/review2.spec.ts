@@ -56,10 +56,22 @@ test('1. the tour card glides without layout shift', async ({ page, browserName 
   });
   await page.goto('/?tour=1');
   const next = page.getByRole('dialog').locator('[data-act=next]');
-  for (let i = 0; i < 4; i++) { await expect(next).toBeEnabled(); await next.click(); }
+  // The first placement, with no click involved: this is where the old top/left glide showed (0.118).
+  await expect(next).toBeEnabled();
+  await page.waitForTimeout(1200);
+  expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls), 'first placement').toBeLessThan(0.05);
+  // Step 2 runs a real check and the result appears on the page; when that takes longer than
+  // Chrome's 500 ms input window it counts as a shift too. Measure the glide only: start counting
+  // once that check is done.
+  await next.click();
+  await expect(page.locator('#receipt .stamp')).toBeVisible();
+  await expect(next).toBeEnabled();
+  await page.waitForTimeout(800);
+  await page.evaluate(() => { (window as unknown as { __cls: number }).__cls = 0; });
+  for (let i = 0; i < 3; i++) { await expect(next).toBeEnabled(); await next.click(); }
   await expect(next).toHaveText('Open the Network page');
   await page.waitForTimeout(1000);
-  // Clicks count as recent input, so this is mostly the glide after the first placement.
+  // Glides between steps 3 to 5 (shifts within 500 ms of a click are excluded by Chrome).
   expect(await page.evaluate(() => (window as unknown as { __cls: number }).__cls)).toBeLessThan(0.1);
 });
 
