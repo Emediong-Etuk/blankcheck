@@ -31,14 +31,18 @@ export function initTour(check: (job: string, o?: { scroll?: boolean }) => Promi
     // scroll handler (Firefox warns about scroll-linked positioning).
     const r = t.getBoundingClientRect();
     const sx = scrollX, sy = scrollY;
+    // clientWidth leaves out the scrollbar; innerWidth includes it, which let the card overflow.
+    const vw = document.documentElement.clientWidth, vh = innerHeight;
     const pad = 8;
-    spot.style.top = `${r.top + sy - pad}px`; spot.style.left = `${r.left + sx - pad}px`;
-    spot.style.width = `${r.width + pad * 2}px`; spot.style.height = `${Math.min(r.height, innerHeight - 40) + pad * 2}px`;
+    // Keep the spotlight inside the page too, so it never makes the page scroll sideways.
+    const sl = Math.max(0, r.left - pad), sr = Math.min(vw, r.right + pad);
+    spot.style.top = `${r.top + sy - pad}px`; spot.style.left = `${sl + sx}px`;
+    spot.style.width = `${Math.max(0, sr - sl)}px`; spot.style.height = `${Math.min(r.height, vh - 40) + pad * 2}px`;
     const cw = card.offsetWidth, ch = card.offsetHeight;
     let top = r.bottom + 16;
-    if (top + ch > innerHeight - 8) top = Math.max(8, r.top - ch - 16);
-    if (top < 8 || innerWidth < 560) top = innerHeight - ch - 12;
-    const left = Math.min(Math.max(8, r.left), innerWidth - cw - 8);
+    if (top + ch > vh - 8) top = Math.max(8, r.top - ch - 16);
+    if (top < 8 || vw < 560) top = vh - ch - 12;
+    const left = Math.max(8, Math.min(r.left, vw - cw - 8));
     card.style.top = `${top + sy}px`; card.style.left = `${left + sx}px`;
   };
 
@@ -53,6 +57,7 @@ export function initTour(check: (job: string, o?: { scroll?: boolean }) => Promi
     const next = card.querySelector('[data-act=next]') as HTMLButtonElement;
     const label = i === steps.length - 1 ? 'Open the Network page' : 'Next';
     next.textContent = label;
+    next.classList.toggle('wide', i === steps.length - 1);
     if (s.before) { next.disabled = true; next.textContent = 'Checking…'; await s.before(); next.disabled = false; next.textContent = label; }
     if (!card) return;
     const t = document.querySelector<HTMLElement>(s.target);

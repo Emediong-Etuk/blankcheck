@@ -1,3 +1,13 @@
+/*
+ * Size-matched fallbacks, so text keeps its size and line height when the web fonts arrive
+ * (no layout shift). Measured in Chromium against the real fonts: Inter is 106.68% the width of
+ * Arial, ascent 0.96875 em, descent 0.2412 em; JetBrains Mono has Courier New's width, ascent
+ * 1.02 em, descent 0.30 em. Overrides are relative to the adjusted size.
+ * Liberation fonts are metric copies of Arial and Courier New on Linux.
+ */
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica Neue'), local('Helvetica'), local('Roboto'); size-adjust: 106.68%; ascent-override: 90.81%; descent-override: 22.61%; line-gap-override: 0%; }
+@font-face { font-family: 'JetBrains Mono Fallback'; src: local('Courier New'), local('CourierNewPSMT'), local('Liberation Mono'), local('Cousine'); size-adjust: 100%; ascent-override: 102%; descent-override: 30%; line-gap-override: 0%; }
+
 :root {
   --ink: #111;
   --ink-2: #444;
@@ -8,8 +18,8 @@
   --notshown: #c2410c;  /* orange: not shown */
   --other: #737373;
   --focus: #1d4ed8;
-  --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --sans: 'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --r: 10px;
   color-scheme: light;
 }
@@ -122,6 +132,9 @@ h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.05; letter-spacing: -
   .pulse::after { content: '▌'; animation: blink 1s steps(2) infinite; margin-left: .2em; }
 }
 @keyframes line-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+/* The stamp starts at 1.9x and waits for its delay at that size (fill-mode both): on a phone that is
+   wider than the screen. Clip sideways overflow at the page edge (clip makes no scroll box). */
+main { overflow-x: clip; }
 @keyframes stamp { 0% { opacity: 0; transform: scale(1.9) rotate(-12deg); } 70% { opacity: 1; } 100% { transform: scale(1) rotate(-4deg); } }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes blink { to { visibility: hidden; } }
@@ -211,9 +224,11 @@ code { font: .9em var(--mono); background: #f4f4f4; padding: .05em .3em; border-
 .tour-card { position: absolute; z-index: 91; width: min(360px, calc(100vw - 2rem)); background: #fff; border-radius: 14px; padding: 1.1rem 1.2rem 1rem; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
 .tour-card h2 { font-size: 1.1rem; margin: 0 0 .4rem; }
 .tour-card p { margin: 0 0 1rem; color: var(--ink-2); }
-.tour-card .tour-nav { display: flex; align-items: center; gap: .5rem; }
+.tour-card .tour-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+/* The last step's longer button gets its own full-width row instead of wrapping its words. */
+.tour-card button.wide { flex: 1 0 100%; }
 .tour-card .tour-count { color: var(--ink-3); font-size: .85rem; margin-right: auto; white-space: nowrap; }
-.tour-card button { min-height: 44px; border-radius: 8px; padding: 0 .9rem; border: 1px solid var(--rule); background: #fff; }
+.tour-card button { white-space: nowrap; min-height: 44px; border-radius: 8px; padding: 0 .9rem; border: 1px solid var(--rule); background: #fff; }
 .tour-card button.primary { border: 0; background: var(--ink); color: #fff; min-height: 44px; }
 @media (prefers-reduced-motion: no-preference) {
   .tour-spot, .tour-card { transition: top .45s cubic-bezier(.3,.7,.2,1), left .45s cubic-bezier(.3,.7,.2,1), width .45s cubic-bezier(.3,.7,.2,1), height .45s cubic-bezier(.3,.7,.2,1); }
