@@ -72,11 +72,29 @@ npm run e2e              # website in Chromium, Firefox and WebKit at 360, 768 a
 | 6 | Console errors and warnings during a check | Four sources: our `Permissions-Policy` named an obsolete feature (Chrome warning); `trustless-gateway.link` often answers 525, and browsers log every failed third-party response; Safari warns about COOP without COEP; Firefox logged an error for cross-document view transitions on every link click, and warned that the tour used scroll-linked positioning | Removed `interest-cohort`; the site races Pinata, Filebase and Nosana's file gateway (the CLI keeps trustless as a fallback); removed COOP (no windows or popups to protect); replaced view transitions with a CSS fade-in; the tour card and spotlight are now placed on the page, not re-placed on every scroll. Cancelled requests to losing gateways are deliberate and are not console messages | `e2e/review.spec.ts` 6: no console errors or warnings across three checks, a click to the Network page and a scrolled tour, with all the real page headers applied, in all three engines |
 | 7 | Live links not at the top of the README | — | Live site and `?tour=1` links are the README's first lines | `apps/web/test/docs.test.ts` |
 
+## PageSpeed Insights (live site, 22 Dec 2026)
+
+Measured by Greg on PageSpeed Insights, before the font fix below.
+
+| | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| Desktop | 100 | 100 | 100 | 100 |
+| Mobile | 90 | 100 | 100 | 100 |
+
+Mobile lost points to layout shift (CLS 0.212): the job form moved when Inter and JetBrains Mono loaded. Fixed below; the earlier local Lighthouse run of accessibility, best practices and SEO is in [`evidence/site/lighthouse-2026-12-18.txt`](evidence/site/lighthouse-2026-12-18.txt).
+
+## Second live-site review, 22 Dec: two fixes, a test each
+
+| # | Problem | Cause | Fix | Test |
+|---|---|---|---|---|
+| 1 | Tour step 5 ran past the right edge at 1440 px; its button wrapped to 3 lines | The card was clamped to `innerWidth`, which includes the scrollbar; four controls don't fit one row | Clamp to `clientWidth`; keep the spotlight inside the page; buttons never wrap, and the last step's button takes its own full-width row | `e2e/review2.spec.ts`: at every step, in every engine and width, with a real (space-taking) scrollbar: no sideways scroll, card inside the page, buttons on one line |
+| 1b | Found while testing: on phones, a receipt stamp widened the page by 10 px while it waited to slam in | The stamp starts at 1.9x and holds that size during its delay | `main { overflow-x: clip }` | `e2e/review2.spec.ts`: page width sampled every frame while both stamps animate |
+| 2 | Mobile layout shift 0.212 | Fallback fonts (Arial, Courier New) are a different size from Inter and JetBrains Mono, so text reflowed when they loaded | Size-matched fallback faces (Inter: 106.68% of Arial, ascent 0.96875, descent 0.2412; JetBrains Mono: Courier New's width, ascent 1.02, descent 0.30; measured in Chromium), so text keeps its size whenever the fonts arrive. Not preloaded: WebKit fetches same-origin fonts without CORS and Chromium and Firefox with it, so any one `<link rel=preload>` makes one engine download the font twice and warn in the console (tried and measured) | `e2e/review2.spec.ts`: fonts delayed 1.5 s, layout shift under 0.1 on both pages (was 0.195 at 360 px); the console test stays clean in all engines |
+
 ## What still isn't covered
 
 - **No real result larger than one block has been seen** (the largest is 160,752 bytes). The multi-block path is tested only on synthetic data built the way IPFS builds it.
 - Seal, Match, forgery tests, the scanner, the load test (10,000 jobs) and the privacy traffic test: these come with their phases.
-- **Lighthouse performance not measured.** On the live site (18 Dec, mobile), accessibility, best practices and SEO scored 100 on both pages ([`evidence/site/lighthouse-2026-12-18.txt`](evidence/site/lighthouse-2026-12-18.txt)). The performance trace failed on this Windows machine in three browsers (`NO_FCP`/`NO_NAVSTART`), so there is no performance score yet. Next: run it from Linux in CI, or through PageSpeed Insights.
 - **Live site, 18 Dec:** https://blankcheck.emedionggregory12.workers.dev serves both pages with the full security headers, refuses disallowed RPC methods, and shows no policy violations in a browser. Solana's public RPC refuses all requests from Cloudflare Workers (403 with the `CF-Worker` header), so until our own RPC key is set every live check is "From Nosana's index only" and can't pass. The clean example showed gate 2, as it should.
 - **With our own RPC key set (18 Dec):** the three examples gave Clean exit (gate 0), Nothing shown (gate 1) and Result lost (gate 1), all "Checked against Solana and IPFS", with no outages. The key appeared nowhere in the page or the RPC replies. "Check our count" on the live Network page re-checked 10 random jobs from the scan in 6 seconds: 10 of 10 matched.
 - The live tests are run by hand; CI and scheduled runs are not set up yet.
